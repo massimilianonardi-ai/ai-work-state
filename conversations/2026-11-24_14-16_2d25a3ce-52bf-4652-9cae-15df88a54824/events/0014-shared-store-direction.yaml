@@ -1,0 +1,7 @@
+message_id: 14
+branch_id: 0
+event: task_requirements_refined
+task: "task:m-os-context-js-libs"
+phase: specification
+baseline: baseline-v006.md
+approved_direction: "Investigate shared global installation and pinning without per-file hardlink synchronization; keep m-os and npm package management distinct"
