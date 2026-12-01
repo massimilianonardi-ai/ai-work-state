@@ -1,0 +1,7 @@
+message_id: 10
+branch_id: 0
+event: task_requirements_refined
+task: "task:m-os-context-js-libs"
+phase: specification
+baseline: baseline-v005.md
+approved: "Package immutability is pkg-catalog contract; no runtime integrity enforcement; retain file permissions; mutable view directories acceptable"

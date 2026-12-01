@@ -40,3 +40,7 @@ source:
 ### EV-0005 — 2026-11-24T15:55:45+01:00 — Approve state runtime view
 - Source: operator checkpoint 8; approved state view through existing launcher, hard links as serious fallback if symlinks incompatible.
 - Local Node ESM transitive hardlink and symlink probes executed; hardlinks passed without flags. Electron not available. No product changes.
+
+### EV-0006 — 2026-12-01T08:52:16+01:00 — Clarify immutability responsibility
+- Operator: trust pkg-catalog immutability contract; keep package file permissions and do not enforce immutability at runtime; mutable view directory acceptable.
+- Runtime link creation feasibility still to verify; no product changes.
