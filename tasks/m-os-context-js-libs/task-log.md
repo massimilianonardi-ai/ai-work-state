@@ -54,3 +54,8 @@ source:
 
 ### EV-0009 — 2026-12-01T12:05:27+01:00 — Investigate NODE_PATH with symlinks
 - Operator proposes NODE_PATH without runtime flags and asks to verify Electron suffix constraint. Actual Node tests pass CJS pinning via both state index and direct JS_PATH, fail native ESM bare imports. Electron unavailable, suffix unverified. No implementation approval.
+
+### EV-0010 — 2026-12-01T14:34:42+01:00 — Approve native symlink direction and consolidate architecture
+- Source: operator checkpoint 31, agreed to proceed as recommended. Supersedes NODE_PATH preference in baseline v008.
+- Actual target Node/Electron probes establish NODE_PATH and globalPaths limits; Electron context view works with both flags for CJS/ESM imports and transitive v1/v2 pinning. Context-envelope prerequisite defect fixed and launch smoke verified.
+- Published product proposal in m-os 7a0c9de351bb9f1bb72850445c62890608db736a: docs/js-runtime seven documents, all exact readback verified. No executable changes; new concrete interfaces remain proposed. Revised baseline v009, plan-002 and architecture phase.

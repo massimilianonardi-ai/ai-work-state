@@ -1,0 +1,13 @@
+message_id: 31
+branch_id: 0
+event: architecture_direction_approved
+task: "task:m-os-context-js-libs"
+baseline: baseline-v009.md
+phase: architecture
+source: "Operator agreed to proceed with recommended symlink/native-resolution approach"
+product_docs:
+  repository: massimilianonardi-ai/m-os
+  commit: 7a0c9de351bb9f1bb72850445c62890608db736a
+  path: docs/js-runtime
+  verification: readback_passed
+  status: proposed_detailed_contracts

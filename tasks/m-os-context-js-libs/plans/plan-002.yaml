@@ -1,0 +1,43 @@
+id: "plan-002"
+task: "task:m-os-context-js-libs"
+revision: 2
+supersedes: plans/plan-001.yaml
+steps: []
+milestones:
+  - id: STEP-01
+    after: []
+    deliverable: "Core native resolution feasibility and existing source inspection"
+    checks: ["observed Node/Electron context pinning probes"]
+    status: completed
+  - id: STEP-02
+    after: [STEP-01]
+    deliverable: "Consolidated architecture and explicit material interface review"
+    checks: ["review docs/js-runtime at 7a0c9de351bb9f1bb72850445c62890608db736a", "operator approval of new contracts"]
+    status: planned
+  - id: STEP-03A
+    after: [STEP-02]
+    deliverable: "Installed Node vertical slice: pkg/context/shared view/launcher"
+    checks: ["TEST-01 through TEST-04 relevant Node path", "existing compatibility"]
+    status: planned
+  - id: STEP-03B
+    after: [STEP-03A]
+    deliverable: "Electron and mk local build/test integration"
+    checks: ["TEST-04 and TEST-05"]
+    status: planned
+  - id: STEP-03C
+    after: [STEP-03B]
+    deliverable: "Browser public projection and host contract"
+    checks: ["TEST-06"]
+    status: planned
+  - id: STEP-03D
+    after: [STEP-03C]
+    deliverable: "Third-party locked shared-store graph integration"
+    checks: ["TEST-07; existing manager compatibility and no forced flattening"]
+    status: planned
+  - id: STEP-04
+    after: [STEP-03D]
+    deliverable: "Clean TextEdit source/installed acceptance and regression review"
+    checks: ["TEST-08; UC-01 through UC-06", "product docs and verified handoff"]
+    status: planned
+parallel_groups: []
+completion_gates: ["UC-01 through UC-06 observed within approved scope"]
