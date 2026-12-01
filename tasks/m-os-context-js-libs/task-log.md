@@ -51,3 +51,6 @@ source:
 
 ### EV-0008 — 2026-12-01T11:45:44+01:00 — Prefer context symlinks
 - Operator favors per-context directory symlinks. Concrete state view and launcher contract proposed, actual CJS/ESM multi-context probe passed with both flags. Electron and real third-party graph remain unverified. No implementation approval.
+
+### EV-0009 — 2026-12-01T12:05:27+01:00 — Investigate NODE_PATH with symlinks
+- Operator proposes NODE_PATH without runtime flags and asks to verify Electron suffix constraint. Actual Node tests pass CJS pinning via both state index and direct JS_PATH, fail native ESM bare imports. Electron unavailable, suffix unverified. No implementation approval.
