@@ -1,0 +1,12 @@
+message_id: 24
+branch_id: 0
+event: blocking_defect_smoke_test_passed
+task: "task:m-os-context-js-libs"
+repository: massimilianonardi-ai/m-os
+commit: d923420a7dc2d2642f2b85304a5f1128abedc4c8
+verification:
+  node_version: v26.13.1
+  electron_version: v45.5.0
+  launcher_smoke: passed
+  full_regression: unverified
+  node_path_probe: pending
