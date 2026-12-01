@@ -48,3 +48,6 @@ source:
 ### EV-0007 — 2026-12-01T11:32:45+01:00 — Seek alternative to hardlink projections
 - Operator wants shared package storage, version pinning, separate m-os and npm ecosystems; avoids per-file hardlinks because source directory additions/removals would require synchronization.
 - Tested fixed symlink graph and context-specific symlink indexes with Node flags or official resolve hooks, both CJS and ESM, two pins. Electron/real third-party graph not yet tested. No product implementation.
+
+### EV-0008 — 2026-12-01T11:45:44+01:00 — Prefer context symlinks
+- Operator favors per-context directory symlinks. Concrete state view and launcher contract proposed, actual CJS/ESM multi-context probe passed with both flags. Electron and real third-party graph remain unverified. No implementation approval.

@@ -1,0 +1,7 @@
+message_id: 15
+branch_id: 0
+event: task_requirements_refined
+task: "task:m-os-context-js-libs"
+phase: specification
+baseline: baseline-v007.md
+preference: "Directory symlinks per context; native Node resolution flags; conditional pending validation"
