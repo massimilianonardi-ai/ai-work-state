@@ -4,3 +4,4 @@ roots:
   - "task:textedit-app-service"
   - "task:m-os-context-js-libs"
   - "task:m-os-bootstrap"
+  - "task:m-os-shell-libs"
