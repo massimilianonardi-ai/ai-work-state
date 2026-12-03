@@ -15,11 +15,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-03_14-57_9cdae801-12a4-40eb-bcb6-e955260937aa"
     branch_id: 0
-    source_checkpoint: 10
-    relation: "operator requests comparison of dot and managed loaders; research and feasibility probe"
+    source_checkpoint: 11
+    relation: "operator requests verification of dot alias portability"
 source:
   authority: "Operator stated next step is redesign of shell library loading, including native dot, broad context review, m loader functions, filesystem and stream injection"
-  revision: "2026-12-03 / checkpoint 10"
+  revision: "2026-12-03 / checkpoint 11"
 ---
 
 # Task specification — shell library loading & context
@@ -51,3 +51,6 @@ Verified starting point: m-os/main d7c392109467921a7153ddfedfada4094f541255, ins
 
 ## Research and candidate approaches (not approved)
 Research at checkpoint 10: POSIX dot loads readable files, PATH search for names without slash, not a memory function API (https://man7.org/linux/man-pages/man1/dot.1p.html). Existing parsers: mvdan/sh (https://github.com/mvdan/sh, BSD-3-Clause Go, syntax package POSIX variant, AST CallExpr and progressive StmtsSeq/InteractiveSeq via io.Reader https://pkg.go.dev/mvdan.cc/sh/v3/syntax); libdash (https://github.com/binpash/libdash, C with Python/OCaml bindings and JSON AST); Morbig (https://github.com/colis-anr/morbig, OCaml static CST). No parser executed/benchmarked. Static syntax alone does not solve runtime paths, eval-generated commands, child shells, aliases, or arbitrary remote filesystem state; converting special builtin dot into function changes positional-argument and error/assignment semantics. Local proof of concept: emitted alias .='m_dot' before parsing function definition; ordinary literal dot invocations (including inside subsequent function) intercepted on sh, dash, bash --posix, busybox ash; default noninteractive bash did not expand alias. command . /dev/null and quoted "." /dev/null bypass alias. Alias must be established before parse, not a universally transparent substitute. Candidate strategy: preserve native dot and context filesystem behavior, use explicit manifest/resolution and small common loader for stream-capable libraries, optionally support dot via alias or existing AST transformer only for documented subset; avoid forcing all scripts into managed subset or introducing parser as mandatory runtime. Consider native materialization/FD alternatives only with explicit platform/constraint tradeoffs. Need empirical caller inventory and PoC of alias/AST semantic equivalence, actual streaming before EOF, dynamic dependencies and error semantics before architecture decision. No product changes, no approval yet.
+
+## Dot alias portability clarification
+Operator recalls earlier proposal of dot alias and prior non-portability finding. POSIX.1-2024 XBD 3.10 Alias Name allows alphabetics, digits, ! % , - @ _, not period; additional characters permitted as extensions. Direct Open Group page inaccessible; corroborated by reproduced 2024 definitions and older POSIX text. Alias . is therefore permitted as implementation extension but not portable standard behavior. Repeated local Linux stdin tests: sh (dash), dash 0.5.12, Bash 5.2.37 --posix, Bash -O expand_aliases, BusyBox ash 1.37.0 intercept literal dot on separate command after alias; default noninteractive Bash accepts definition but does not expand. Same-line alias definition and invocation, function defined before alias, command . and quoted "." and expanded variable command bypassed in tested shells. Function named . rejected by sh/dash and Bash POSIX; accepted in Bash default and BusyBox ash. No ksh/mksh/zsh or macOS/Windows tested. Exact earlier historical discussion not recovered. Correction to EV-0002: alias is a non-portable optional adapter, not universal POSIX foundation. Recommend retaining native dot and not selecting alias as required runtime mechanism without explicit supported-shell contract; no architecture approval or source changes.
