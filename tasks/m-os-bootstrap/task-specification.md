@@ -1,21 +1,25 @@
 ---
 id: "task:m-os-bootstrap"
-status: refining
+status: verifying
 scope: "m-os / bootstrap, runtime and transport-neutral stream injection"
 subject: "m-os bootstrap & runtime"
-phase: architecture
+phase: verification
 workflow_refs:
   - behavior/task-records.md
   - workflows/develop.md
   - workflows/progressive-levels.md
 state_refs:
+  - chat_id: "2026-12-03_14-57_9cdae801-12a4-40eb-bcb6-e955260937aa"
+    branch_id: 0
+    source_checkpoint: 2
+    relation: "operator approval D01-D06 and authorized implementation, local verification and main publication"
   - chat_id: "2026-12-02_09-21_388015d0-893b-4276-9cfc-5eb2ea1be3fb"
     branch_id: 0
     source_checkpoint: 54
-    relation: "local physical-bootstrap smoke validation and transition to stream design"
+    relation: "previous local physical-bootstrap smoke validation"
 source:
-  authority: "Operator's prior bootstrap decisions and explicit request to persist restart context at checkpoint 55"
-  revision: "2026-12-03 / checkpoint 55"
+  authority: "Operator approved all six decisions and explicitly authorized proceeding in this conversation"
+  revision: "2026-12-03 / checkpoint 2"
 ---
 
 # Specification — m-os bootstrap & runtime
@@ -27,8 +31,8 @@ Restore a transport-neutral runtime stream injection mechanism to m-os/main, reu
 - REQ-01 (established): executable-only m resolves its canonical path, loads sys/lib/m.runtime.lib.sh and sys/lib/m.environment.lib.sh, dispatches native exec or shell. Symlink use supported; hardlink not supported. Separate filesystem-independent runtime functions from physical environment. Shell-specific initialization belongs in sys/shell/{bash/bashrc,sh/env}. No m_LOAD_MODE dispatcher.
 - REQ-02 (established): normal command prologue is `. "${m_RUNTIME_LIB:?m: environment not initialized}" || exit 2`. Preserve native exec; do not introduce m_exec or a registry to override exec. An external process cannot inherit ordinary shell functions/readonly state.
 - REQ-03 (established): stream works on a clean receiving POSIX shell without an installed m-os filesystem, with explicitly supplied libraries and commands. Local end-to-end test before any SSH/sudo integration. Do not promise arbitrary package/context support on receiver.
-- REQ-04 (proposed detailed contract): reuse loadlib_inject_stream grammar, repeated bare system library refs, --library REF LOCAL_SOURCE, --command NAME LOCAL_SOURCE, optional -- COMMAND_SOURCE ARGS..., and continuation code from non-TTY stdin. Resolve sources on sender; emit runtime, memory loaders, explicit libraries, optional named and one-shot command wrappers and continuation. Validate grammar, readability, names, duplicates and statuses. Decide actual new logical references after inspecting call sites; avoid breaking old sys/sh namespace without evidence/approval.
-- REQ-05 (proposed): in stream only, same interpreter has already loaded runtime; use non-exported readonly m_RUNTIME_LIB=/dev/null so standard dot prologue is a no-op, not an external child contract. Verify this with actual generator. Memory loadlib/loadsyslib should expose explicitly available sources, preserve invocation order and failure codes, never fall back to physical paths. Do not silently import physical environment variables. Handle logging/lang fallback independently of filesystem; guard unset variables. Empty source needs syntactically valid wrapper; validate duplicate refs and reserved names.
+- REQ-04 (approved detailed contract): reuse loadlib_inject_stream grammar, repeated bare system library refs, --library REF LOCAL_SOURCE, --command NAME LOCAL_SOURCE, optional -- COMMAND_SOURCE ARGS..., and continuation code from non-TTY stdin. Resolve sources on sender; emit runtime, memory loaders, explicit libraries, optional named and one-shot command wrappers and continuation. Validate grammar, readability, names, duplicates and statuses. Canonical memory loadsyslib REF; legacy loadlib sys/sh/REF alias for same registered system reference. No filesystem fallback; no arbitrary general library namespace.
+- REQ-05 (approved): in stream only, same interpreter has already loaded runtime; use non-exported readonly m_RUNTIME_LIB=/dev/null so standard dot prologue is a no-op, not an external child contract. Verify this with actual generator. Memory loadlib/loadsyslib should expose explicitly available sources, preserve invocation order and failure codes, never fall back to physical paths. Do not silently import physical environment variables. Handle logging/lang fallback independently of filesystem; guard unset variables. Empty source needs syntactically valid wrapper; validate duplicate refs and reserved names.
 - REQ-06: POSIX shell portability; Bash/sh/dash/ash initially, Linux/macOS/Windows Git Bash as available; report exact tested environments. Interactive shell startup hooks are not noninteractive startup hooks.
 
 ## Use cases and acceptance
@@ -43,4 +47,7 @@ Restore a transport-neutral runtime stream injection mechanism to m-os/main, reu
 | UC-07 | physical regression after stream change | Repeat UC-01..03; check minimal no-core fixture, symlinks, clean environment |
 | UC-08 | eventual rsudo transport | Out of current milestone; real SSH/sudo separately authorized and tested |
 
-Acceptance of streaming is still pending. Before substantive product writes, consolidate actual source inspection, complete material choices and approval/authorization boundary. Existing physical design decisions stand; proposals above are not blanket approval. 
+Operator explicitly approved D01–D06 and implementation. Local clean-shell and minimal physical fixture checks passed; full installed core/context regression and platform CI verification remain open.
+
+## Approved architecture D01–D06
+D01 non-exported readonly m_RUNTIME_LIB=/dev/null in fresh receiving shell, standard prologue unchanged; D02 memory loadsyslib REF and legacy loadlib sys/sh/REF alias only; D03 embed actual m.runtime.lib.sh, no physical core/context/environment, lang fallback without filesystem paths; D04 explicit eager ordered libraries, repeated loads, no discovery; D05 named and one-shot commands in subshell, stdin appended as shell code not runtime input, preserve final status or $?; D06 prevalidate references, names, duplicates, readability, stage and sh -n on sender before emission; no receiver temporary files; trusted source, not a sandbox.
