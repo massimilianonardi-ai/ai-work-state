@@ -15,17 +15,19 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-03_14-57_9cdae801-12a4-40eb-bcb6-e955260937aa"
     branch_id: 0
-    source_checkpoint: 12
-    relation: "operator selects single loadlib interface for main and defers native dot stream support"
+    source_checkpoint: 13
+    relation: "operator requests current main loader census and migration analysis"
 source:
   authority: "Operator selects single loadlib wrapper/dispatch direction; detailed interface and migration remain unapproved"
-  revision: "2026-12-03 / checkpoint 12"
+  revision: "2026-12-03 / checkpoint 13"
 ---
 
 # Handoff — shell library loading & context
 
-Checkpoint 12, specification, EV-0004. [State](task-state.md), [draft specification](task-specification.md), [log](task-log.md). Starting source m-os/main d7c392109467921a7153ddfedfada4094f541255.
+Checkpoint 13, specification, EV-0005. [State](task-state.md), [draft specification](task-specification.md), [log](task-log.md). Starting source m-os/main d7c392109467921a7153ddfedfada4094f541255.
 
 Operator selects pragmatic staged direction for main: one public shell library loading function loadlib, effectively a thin wrapper of native POSIX dot in physical execution and equivalent logical dispatch for embedded sources in stream execution. Adopt for owned m-os/package development to make stream compatibility readily available; defer complete direct native dot compatibility for arbitrary external scripts to future design. Dot aliases considered too fragile and not a foundation. No parser dependency in immediate approach. Preserve true progressive stream, no temporary staging/full-stream buffering and existing proven generator structure. Direction accepted; details still open: literal filename vs suffix-appending reference, explicit paths and PATH/context visibility, system/package namespace and collisions, positional arguments/return/error semantics of wrapper vs special builtin, migration/retirement of loadsyslib, bootstrap and other explicit filesystem dot exceptions, explicit stream manifest/resolution and library eligibility. A thin wrapper is not semantically identical to dot: function call introduces its own positional parameter scope and special-builtin error/assignment behavior differs; no promise arbitrary scripts become streamable without available compatible dependencies. Proposed next step inspect all actual callers and context/pkg projections, derive consistent naming/contract, migration and tests, then present concise consequential synthesis for approval. Future universal dot support stays research/deferred, no new task or dependency edge. No product source changes authorized or made this turn.
 
-Next authorized step: inventory real m-os and package call sites, context/pkg path contracts, then propose single loadlib interface and migration/test plan. No dependent code changes before approval. Bootstrap verification and JS task remain separate; no hard dependency edges added.
+Static source census at m-os/main d7c392109467921a7153ddfedfada4094f541255: 70 production shell candidates incl old m copy, 32 CI scripts, 28 workflows, native C and nine selected docs. 72 ordinary loadsyslib sites in 31 files, 47 dot sites (20 bootstrap/startup incl inactive zsh, 17 runtime prologues, 2 loader internals, 4 core/config physical, 4 dynamic repository adapters); zero ordinary loadlib in production. Excluded six dots in tracked m (Copia), generated receiver alias/eager calls documented separately. CI counts 62/37/2 dot/loadsyslib/loadlib; line references and limitations in loader-census-d7c39210.md. Main blockers: nested refs vs native dot PATH only for slash-free names; PATH system setup after core/context initial import; stale adapter paths m_LIB_DIR/sys/sh at pkg-catalog:52/pkg-install:36; preserve validation and isolated dynamic adapter namespace; explicit stream identity/manifest and eager vs lazy adapter loading; stale CI/manual paths. Recommended candidate exact filename basename + PATH system views, not approved. Retain bootstrap/prologue/config dots. No product code edits, no runtime tests or external package audit; lexical census not exhaustive for dynamically constructed code.
+
+Next authorized step: review context architecture and its PATH/order/collision/version contracts; choose logical loadlib argument and system path model, stream registration/loading semantics, then present complete consequential migration synthesis for approval. Bootstrap/JS tasks separate. No code change before approval.
