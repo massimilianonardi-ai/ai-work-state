@@ -15,11 +15,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-03_14-57_9cdae801-12a4-40eb-bcb6-e955260937aa"
     branch_id: 0
-    source_checkpoint: 16
-    relation: "operator reaffirms explicit injection bindings and proposes runtime command interception"
+    source_checkpoint: 17
+    relation: "operator requests consolidation of reflections and mechanisms in task documents"
 source:
   authority: "Operator selects single loadlib and ground-up context redesign; identifies both stream effects; detailed architecture remains unapproved"
-  revision: "2026-12-03 / checkpoint 16"
+  revision: "2026-12-03 / checkpoint 17"
 ---
 
 # Task specification — shell library loading & context
@@ -70,3 +70,7 @@ Operator confirms intent to redesign context from first principles, rather than 
 
 ## Explicit injection contract and optional dynamic command interception — checkpoint 16
 Operator reaffirms existing explicit injection contract: preparing user declares all source files/libraries and chooses versions; a supplied foo 1.3 may intentionally override script context request for foo 1.2. Static stream loadlib should resolve declared bindings, not infer dependencies or automatically enforce script context versions; responsibility rests with stream preparer. This clarification supersedes any assumption that streamed loadlib must reproduce full context resolution. Actual context calls in script still need separately defined semantics; no blanket neutralization decision. Operator proposes exploring declared command interceptors that resolve context at invocation time and stream the resulting command. Distinguish (A) fixed explicit binding (current model; generated --command NAME LOCAL_SOURCE functions already invoke embedded bodies in subshells), (B) optional runtime selection from explicitly embedded variants (unidirectional, no parser), (C) runtime retrieval of source from sender not already embedded (requires receiver-to-sender request channel or independently accessible source; simple producer|sh cannot supply response based on remote execution; transport/session protocol, authorization, error/status/stdin multiplexing and scope concerns). Context on sender vs receiver must be explicit; receiver local resolution can execute locally available command but not magically access sender sources. Recommendation: retain A as default; consider B only as needed; investigate C separately as optional higher-level mechanism, not baseline injection or context dependency. Existing explicit named-command functions provide useful foundation; arbitrary shell commands are not intercepted (paths, command builtin, child shells etc.). Preserve no temp staging, progressive emission and explicit source authority. Candidate variants and protocol not approved, no implementation or tests this turn.
+
+## Consolidated dossier — checkpoint 17
+
+The [dossier index](README.md) is the thematic reading entry point. [Decisions](decisions.md) distinguish confirmed constraints from proposals, [context/loadlib](context-loadlib.md) specifies open conceptual questions, [stream injection](stream-injection.md) documents the explicit source contract and static/dynamic alternatives, [native dot research](native-dot-research.md) preserves parser/alias findings, and [migration/verification](migration-verification.md) maps census to candidate tests. Earlier records above are chronological reasoning; apply checkpoint 16 clarification over earlier assumptions about mandatory receiver-side context selection. No new approval, implementation or scope expansion. Full specification and architecture still need refinement.
