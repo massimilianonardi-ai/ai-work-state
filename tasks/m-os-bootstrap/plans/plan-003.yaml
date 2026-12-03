@@ -1,0 +1,38 @@
+id: "plan-003"
+task: "task:m-os-bootstrap"
+revision: 3
+supersedes: plans/plan-002.yaml
+steps: []
+milestones:
+  - id: STEP-01
+    after: []
+    deliverable: "Reconcile local tested bootstrap and remote main"
+    artifacts: ["m-os/m", "m-os/sys/lib/m.environment.lib.sh", "m-os/sys/lib/core.lib.sh"]
+    checks: ["remote physical fixes present"]
+    status: completed
+  - id: STEP-02
+    after: [STEP-01]
+    deliverable: "Inspect historical generator and approve stream architecture"
+    checks: ["D01-D06 operator approved"]
+    status: completed
+  - id: STEP-03
+    after: [STEP-02]
+    deliverable: "Implement autonomous stream and local vertical slice"
+    artifacts: ["m-os/sys/lib/loadlib-inject-stream.lib.sh", "m-os/sys/lib/m.runtime.lib.sh", "m-os/sys/manual/loadlib-inject-stream.lib.sh", "m-os/.github/scripts/runtime-stream-test.sh"]
+    checks: ["UC-04", "UC-05", "UC-06"]
+    status: completed
+  - id: STEP-04
+    after: [STEP-03]
+    deliverable: "Minimal physical regression and verified main publication"
+    artifacts: ["m-os/.github/scripts/runtime-physical-test.sh", "m-os/.github/workflows/m-runtime-stream.yml", "m-os/doc/runtime-stream-injection.md"]
+    checks: ["Linux minimal fixture", "actual commit and readback"]
+    status: completed
+  - id: STEP-05
+    after: [STEP-04]
+    deliverable: "Full operator checkout core/context smoke regression and available CI evidence"
+    checks: ["UC-01", "UC-02", "UC-03", "UC-07", "report platform limits"]
+    status: completed
+parallel_groups: []
+completion_gates: ["stream runs on clean receiver without installation", "physical modes remain functional on full operator checkout", "approved source and docs published and verified", "actual test evidence and residual limits documented"]
+
+# STEP-05 evidence: EV-0008; operator Linux checkout PASS; CI absent at check; macOS/Windows unverified and not closure blockers for local Linux scope.

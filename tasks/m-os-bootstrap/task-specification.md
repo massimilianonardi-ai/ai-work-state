@@ -1,9 +1,9 @@
 ---
 id: "task:m-os-bootstrap"
-status: verifying
+status: completed
 scope: "m-os / bootstrap, runtime and transport-neutral stream injection"
 subject: "m-os bootstrap & runtime"
-phase: verification
+phase: complete
 workflow_refs:
   - behavior/task-records.md
   - workflows/develop.md
@@ -11,15 +11,15 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-03_14-57_9cdae801-12a4-40eb-bcb6-e955260937aa"
     branch_id: 0
-    source_checkpoint: 2
-    relation: "operator approval D01-D06 and authorized implementation, local verification and main publication"
+    source_checkpoint: 3
+    relation: "operator approval, implementation and successful operator checkout acceptance"
   - chat_id: "2026-12-02_09-21_388015d0-893b-4276-9cfc-5eb2ea1be3fb"
     branch_id: 0
     source_checkpoint: 54
     relation: "previous local physical-bootstrap smoke validation"
 source:
   authority: "Operator approved all six decisions and explicitly authorized proceeding in this conversation"
-  revision: "2026-12-03 / checkpoint 2"
+  revision: "2026-12-03 / checkpoint 3"
 ---
 
 # Specification — m-os bootstrap & runtime
@@ -47,7 +47,7 @@ Restore a transport-neutral runtime stream injection mechanism to m-os/main, reu
 | UC-07 | physical regression after stream change | Repeat UC-01..03; check minimal no-core fixture, symlinks, clean environment |
 | UC-08 | eventual rsudo transport | Out of current milestone; real SSH/sudo separately authorized and tested |
 
-Operator explicitly approved D01–D06 and implementation. Local clean-shell and minimal physical fixture checks passed; full installed core/context regression and platform CI verification remain open.
+Operator explicitly approved D01–D06 and implementation. Local clean-shell and minimal physical fixture checks passed. Operator acceptance at checkpoint 3 passed the agreed Linux smoke tests, including actual log command and core/context interactive regression. Platform limitations and excluded transport integration are recorded in the handoff; scope complete.
 
 ## Approved architecture D01–D06
 D01 non-exported readonly m_RUNTIME_LIB=/dev/null in fresh receiving shell, standard prologue unchanged; D02 memory loadsyslib REF and legacy loadlib sys/sh/REF alias only; D03 embed actual m.runtime.lib.sh, no physical core/context/environment, lang fallback without filesystem paths; D04 explicit eager ordered libraries, repeated loads, no discovery; D05 named and one-shot commands in subshell, stdin appended as shell code not runtime input, preserve final status or $?; D06 prevalidate references, names, duplicates, readability, stage and sh -n on sender before emission; no receiver temporary files; trusted source, not a sandbox.
