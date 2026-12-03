@@ -1,0 +1,36 @@
+id: "plan-001"
+task: "task:m-os-bootstrap"
+revision: 1
+supersedes: null
+steps: []
+milestones:
+  - id: STEP-01
+    after: []
+    deliverable: "Reconcile local tested bootstrap and remote main; pin corrected baseline"
+    artifacts: ["m-os/m", "m-os/sys/lib/m.environment.lib.sh", "m-os/sys/lib/core.lib.sh"]
+    checks: ["UC-01", "UC-02", "UC-03"]
+    review_when: "remote differs from tested local tree"
+    status: planned
+  - id: STEP-02
+    after: [STEP-01]
+    deliverable: "Inspect historical generator and callers; settle stream contract and autonomy"
+    artifacts: ["m-core/lib/sys/sh/loadlib-inject-stream.lib.sh", "m-os/sys/lib/m.runtime.lib.sh"]
+    checks: ["approved material architecture", "sender and receiver responsibilities explicit"]
+    review_when: "before product writes"
+    status: planned
+  - id: STEP-03
+    after: [STEP-02]
+    deliverable: "Transport-neutral generator and clean-shell local vertical slice"
+    artifacts: ["m-os/sys/lib/loadlib-inject-stream.lib.sh", "m-os/sys/manual/loadlib-inject-stream.lib.sh"]
+    checks: ["UC-04", "UC-05", "UC-06"]
+    review_when: "first real end-to-end pass"
+    status: planned
+  - id: STEP-04
+    after: [STEP-03]
+    deliverable: "Physical regression, portability checks, docs and verified main delivery"
+    artifacts: []
+    checks: ["UC-07", "actual commit and readback", "platform limits documented"]
+    review_when: "before delivery"
+    status: planned
+parallel_groups: []
+completion_gates: ["stream runs on clean receiver without installation", "physical modes remain functional", "approved source and docs published and verified", "actual test evidence and residual limits documented"]

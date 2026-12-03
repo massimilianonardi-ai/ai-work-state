@@ -1,0 +1,2 @@
+# Recovery and task registration — 0/55
+2026-12-03: operator explicitly authorized persistence for continuation. Register task:m-os-bootstrap and associate with this conversation. Previous branch file absent at 70bbacb5fc72d4e5bd873be0890c4d92d59cafeb; checkpoint gaps 1–54 retained. No inferred fork. Identity creation timestamp known to minute only. Recovery snapshot and task records preserve available evidence, not full history.

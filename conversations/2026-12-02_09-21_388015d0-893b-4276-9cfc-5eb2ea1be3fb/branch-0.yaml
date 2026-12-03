@@ -1,0 +1,6 @@
+created_at: '2026-12-02T09:21+01:00'
+message_id: 55
+tasks:
+  - "task:m-os-bootstrap"
+sync_gaps: [[1,54]]
+synchronization: incomplete

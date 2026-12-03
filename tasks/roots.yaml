@@ -3,3 +3,4 @@ roots:
   - "task:rsudo-deploy"
   - "task:textedit-app-service"
   - "task:m-os-context-js-libs"
+  - "task:m-os-bootstrap"
