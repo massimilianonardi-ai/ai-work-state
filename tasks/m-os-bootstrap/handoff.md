@@ -1,9 +1,9 @@
 ---
 id: "task:m-os-bootstrap"
-status: completed
+status: refining
 scope: "m-os / bootstrap, runtime and transport-neutral stream injection"
 subject: "m-os bootstrap & runtime"
-phase: complete
+phase: architecture
 workflow_refs:
   - behavior/task-records.md
   - workflows/develop.md
@@ -11,20 +11,20 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-03_14-57_9cdae801-12a4-40eb-bcb6-e955260937aa"
     branch_id: 0
-    source_checkpoint: 3
-    relation: "operator approval, implementation and successful operator checkout acceptance"
+    source_checkpoint: 4
+    relation: "operator correction: preserve proven source and require true streaming"
   - chat_id: "2026-12-02_09-21_388015d0-893b-4276-9cfc-5eb2ea1be3fb"
     branch_id: 0
     source_checkpoint: 54
     relation: "previous local physical-bootstrap smoke validation"
 source:
-  authority: "Operator approved all six decisions and explicitly authorized proceeding in this conversation"
-  revision: "2026-12-03 / checkpoint 3"
+  authority: "Prior D01–D05 approvals preserved; operator explicitly rejects full-stream staging and unnecessary rewriting at checkpoint 4"
+  revision: "2026-12-03 / checkpoint 4"
 ---
 
 # Handoff — m-os bootstrap & runtime
-2026-12-03, checkpoint 3, phase complete, latest EV-0008. Approved [baseline v002](baseline-v002.md), [state](task-state.md), [specification](task-specification.md), [plan-003](plans/plan-003.yaml), [log](task-log.md).
+2026-12-03, checkpoint 4, phase architecture, latest EV-0009. [Baseline v003](baseline-v003.md), [state](task-state.md), [specification](task-specification.md), [plan-004](plans/plan-004.yaml), [log](task-log.md).
 
-Operator supplied terminal output 2026-12-03, current chat checkpoint 3: git pull fast-forward f7872eac..c65fcc49, local HEAD c65fcc49, matching independently verified remote main c65fcc49201c05b47b3e798f61a887bd651bda4f. Published runtime-stream-test.sh reports PASS sh/dash/bash; runtime-physical-test.sh reports PASS shell sh/dash/bash and physical exec/lib/lang and exec-to-stream. Manual clean-env stream emits 'hello world' ''; actual sys/bin/log one-shot emits [info] [stream.test] stream.test. Full checkout interactive smoke with quote, context, repeated source, context invocation and loading generator reports OK/status=0 on bash/sh/dash. The operator ran the full agreed verification set; characteristic acceptance is met for Linux. No exhaustive package/core test suite or new ash test on operator host; macOS/Windows not verified, push workflow query returned no runs for tested commit. Real SSH/sudo and rsudo integration excluded. No product files modified on this turn.
+Operator rejects unnecessary rewrite of proven m-core generator and temporary staging. Hard requirement: real progressive emission to stdout, receiver can execute complete statements before producer EOF; no temporary staging files or full-stream memory buffering. Prior D06 full-stream sh -n before emission is superseded; retain argument/reference/duplicate/readability preflight as appropriate, but later read/write/syntax failures can occur after earlier receiver effects, no atomicity guarantee. Preserve D01–D05 and the three physical bootstrap modes. Prefer minimal diff from pinned m-core source 9c8e36e45e3b405f763c770c7b6d4cfeac93dab1: original parser/control flow/names/quote logic, adapt sender system library directory, runtime preamble/readiness, memory loadsyslib plus legacy loadlib alias, necessary reserved names and empty wrappers. Avoid unrelated changes. Add live pipeline test with delayed stdin, observe one-shot command before producer EOF, retain existing functional/physical checks; replace obsolete syntax-error/no-output assertion with realistic streaming error semantics. No product changes yet; proposed corrective synthesis before implementation.
 
-Next authorized action: none — scoped task completed. Future rsudo integration or platform expansion is a separate authorized continuation; do not assume completion of those. Product source c65fcc49201c05b47b3e798f61a887bd651bda4f. Prior chat gaps 1–54 remain in prior branch only.
+Next authorized action: review corrective architecture then implement on explicit continuation; current main c65fcc49201c05b47b3e798f61a887bd651bda4f remains unchanged. Prior Linux functional acceptance preserved in EV-0008 but insufficient for actual streaming. No rsudo scope expansion. Prior chat gaps 1–54 remain in prior branch only.
