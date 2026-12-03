@@ -1,0 +1,27 @@
+id: "plan-005"
+task: "task:m-os-bootstrap"
+revision: 5
+supersedes: plans/plan-004.yaml
+steps: []
+milestones:
+  - id: STEP-06
+    after: []
+    deliverable: "Review corrective architecture: minimal diff from proven m-core and true streaming"
+    status: completed
+  - id: STEP-07
+    after: [STEP-06]
+    deliverable: "Adapt original generator with direct stdout, update manual and tests"
+    checks: ["UC-04", "UC-05", "UC-06", "UC-09"]
+    status: completed
+  - id: STEP-08
+    after: [STEP-07]
+    deliverable: "Verify live producer/receiver overlap, physical regression, publish and validate"
+    checks: ["UC-07", "UC-09", "verified source diff and readback"]
+    status: completed
+  - id: STEP-09
+    after: [STEP-08]
+    deliverable: "Operator checkout acceptance on corrected main"
+    checks: ["UC-03", "UC-07", "UC-09", "actual log one-shot through live pipe"]
+    status: planned
+parallel_groups: []
+completion_gates: ["receiver executes before producer EOF", "no temporary staging or full-stream buffering", "minimal justified diff", "previous functional and physical behavior preserved"]
