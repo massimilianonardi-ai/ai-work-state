@@ -15,11 +15,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-03_14-57_9cdae801-12a4-40eb-bcb6-e955260937aa"
     branch_id: 0
-    source_checkpoint: 13
-    relation: "operator requests current main loader census and migration analysis"
+    source_checkpoint: 14
+    relation: "operator proposes context selection followed by unified loadlib"
 source:
   authority: "Operator selects single loadlib wrapper/dispatch direction; detailed interface and migration remain unapproved"
-  revision: "2026-12-03 / checkpoint 13"
+  revision: "2026-12-03 / checkpoint 14"
 ---
 
 # Task specification — shell library loading & context
@@ -61,3 +61,6 @@ Operator selects pragmatic staged direction for main: one public shell library l
 ## Current loader census and migration analysis — checkpoint 13
 Static source census at m-os/main d7c392109467921a7153ddfedfada4094f541255: 70 production shell candidates incl old m copy, 32 CI scripts, 28 workflows, native C and nine selected docs. 72 ordinary loadsyslib sites in 31 files, 47 dot sites (20 bootstrap/startup incl inactive zsh, 17 runtime prologues, 2 loader internals, 4 core/config physical, 4 dynamic repository adapters); zero ordinary loadlib in production. Excluded six dots in tracked m (Copia), generated receiver alias/eager calls documented separately. CI counts 62/37/2 dot/loadsyslib/loadlib; line references and limitations in loader-census-d7c39210.md. Main blockers: nested refs vs native dot PATH only for slash-free names; PATH system setup after core/context initial import; stale adapter paths m_LIB_DIR/sys/sh at pkg-catalog:52/pkg-install:36; preserve validation and isolated dynamic adapter namespace; explicit stream identity/manifest and eager vs lazy adapter loading; stale CI/manual paths. Recommended candidate exact filename basename + PATH system views, not approved. Retain bootstrap/prologue/config dots. No product code edits, no runtime tests or external package audit; lexical census not exhaustive for dynamically constructed code.
 See [complete call-site inventory](loader-census-d7c39210.md). No public interface details approved.
+
+## Candidate context selection and loading — checkpoint 14
+Operator proposes separating directory/context selection from a single dot-wrapper loadlib, e.g. context selecting system lib subdirectory pkg followed by loadlib pkg-install.lib.sh. Feasible design direction, not currently implemented or approved detailed API. Current context supports selected package projections, not generic dir/libsubdir syntax; dot searches PATH only for slash-free filenames. In filesystem mode context would publish the selected directories into PATH; avoid per-call context reconfiguration for already-visible dependencies, prefer stable initial system view and explicit context changes only where required. Context must be bootstrapped before any context-dependent imports (existing core/context dependency cycle requires a minimal bootstrap path). In stream mode physical paths like m_SYS_LIB_DIR are absent, so same application code with context calls needs portable logical context identifiers and a receiver-side minimal logical selection/registry, or select context solely on sender before emission when no receiver switching is required. Existing flat stream dispatch cannot distinguish identical filenames from different contexts; use context-qualified identity if switching between those is required. Pre-embed explicit selected sources, no parser, no file staging, no complete buffering, no implicit arbitrary remote context/filesystem access. Context changes do not undo already loaded definitions; preserve ordering, collision policy, state/scope and adapter subshell isolation. Thin loadlib wrapper differs from special builtin in positional parameters and missing-source/error behavior. No code change. Exact context syntax, PATH priorities, minimal context split and stream contract remain proposals for design review.
