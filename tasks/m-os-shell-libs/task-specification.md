@@ -15,11 +15,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-03_14-57_9cdae801-12a4-40eb-bcb6-e955260937aa"
     branch_id: 0
-    source_checkpoint: 11
-    relation: "operator requests verification of dot alias portability"
+    source_checkpoint: 12
+    relation: "operator selects single loadlib interface for main and defers native dot stream support"
 source:
-  authority: "Operator stated next step is redesign of shell library loading, including native dot, broad context review, m loader functions, filesystem and stream injection"
-  revision: "2026-12-03 / checkpoint 11"
+  authority: "Operator selects single loadlib wrapper/dispatch direction; detailed interface and migration remain unapproved"
+  revision: "2026-12-03 / checkpoint 12"
 ---
 
 # Task specification — shell library loading & context
@@ -54,3 +54,6 @@ Research at checkpoint 10: POSIX dot loads readable files, PATH search for names
 
 ## Dot alias portability clarification
 Operator recalls earlier proposal of dot alias and prior non-portability finding. POSIX.1-2024 XBD 3.10 Alias Name allows alphabetics, digits, ! % , - @ _, not period; additional characters permitted as extensions. Direct Open Group page inaccessible; corroborated by reproduced 2024 definitions and older POSIX text. Alias . is therefore permitted as implementation extension but not portable standard behavior. Repeated local Linux stdin tests: sh (dash), dash 0.5.12, Bash 5.2.37 --posix, Bash -O expand_aliases, BusyBox ash 1.37.0 intercept literal dot on separate command after alias; default noninteractive Bash accepts definition but does not expand. Same-line alias definition and invocation, function defined before alias, command . and quoted "." and expanded variable command bypassed in tested shells. Function named . rejected by sh/dash and Bash POSIX; accepted in Bash default and BusyBox ash. No ksh/mksh/zsh or macOS/Windows tested. Exact earlier historical discussion not recovered. Correction to EV-0002: alias is a non-portable optional adapter, not universal POSIX foundation. Recommend retaining native dot and not selecting alias as required runtime mechanism without explicit supported-shell contract; no architecture approval or source changes.
+
+## Accepted direction — checkpoint 12 (supersedes prior open choice of mandatory alias/parser)
+Operator selects pragmatic staged direction for main: one public shell library loading function loadlib, effectively a thin wrapper of native POSIX dot in physical execution and equivalent logical dispatch for embedded sources in stream execution. Adopt for owned m-os/package development to make stream compatibility readily available; defer complete direct native dot compatibility for arbitrary external scripts to future design. Dot aliases considered too fragile and not a foundation. No parser dependency in immediate approach. Preserve true progressive stream, no temporary staging/full-stream buffering and existing proven generator structure. Direction accepted; details still open: literal filename vs suffix-appending reference, explicit paths and PATH/context visibility, system/package namespace and collisions, positional arguments/return/error semantics of wrapper vs special builtin, migration/retirement of loadsyslib, bootstrap and other explicit filesystem dot exceptions, explicit stream manifest/resolution and library eligibility. A thin wrapper is not semantically identical to dot: function call introduces its own positional parameter scope and special-builtin error/assignment behavior differs; no promise arbitrary scripts become streamable without available compatible dependencies. Proposed next step inspect all actual callers and context/pkg projections, derive consistent naming/contract, migration and tests, then present concise consequential synthesis for approval. Future universal dot support stays research/deferred, no new task or dependency edge. No product source changes authorized or made this turn.
