@@ -1,0 +1,119 @@
+---
+id: "task:m-os-runtime-development"
+status: refining
+scope: "m-os / runtime and source development integration"
+subject: "m-os — architettura runtime e ambiente di sviluppo"
+workflow_refs:
+  - behavior/task-records.md
+  - workflows/system-design.md
+  - behavior/specification.md
+state_refs:
+  - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
+    branch_id: 0
+    source_checkpoint: 17
+    relation: "uniform state directory and removal of default at checkpoint 17"
+source:
+  authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
+  revision: "2026-12-09T14:07:13.734+01:00 / checkpoint 17"
+parent: null
+depends_on: []
+active_plan: null
+phase: specification
+---
+
+# Baseline v010 — state uniforme
+
+Supersedes [v009](baseline-v009.md), conservata immutabile con le versioni precedenti. Fonte: decisioni esplicite fino al checkpoint 17. Non costituisce approvazione dell'intera architettura.
+
+## Requisiti originari (R01 precisato da A08)
+- R01: preservare il risultato raggiunto da pkg e pkg install; pacchetti materializzati e gestiti da pkg, non pseudo-pacchetti manuali.
+- R02: definire prima un contratto di runtime comune: ricerca comandi/librerie/risorse, variabili di environment, variabili e percorsi di state, selezione e risoluzione delle dipendenze.
+- R03: repository Git indipendenti sotto src/<repo-in-sviluppo>, senza release o installazione artificiale per test.
+- R04: esecuzione direttamente dai sorgenti quando applicabile, dipendenze installate via pkg, modifiche immediatamente utilizzabili (per compilati dopo build locale).
+- R05: build, compilazione, test e run integrati nel sistema corrente, senza modificarne l'installazione e lo stato condiviso/persistente.
+- R06: passaggio semplice e reversibile tra sviluppo e installato.
+- R07: supportare almeno shell, JavaScript, Java, C/C++.
+
+## Vincoli architetturali approvati al checkpoint 3
+
+| ID | Vincolo |
+| --- | --- |
+| A01 | m è il bootstrap. |
+| A02 | sys/ contiene esclusivamente gli elementi strettamente indispensabili a m-os (comandi e librerie essenziali, tra cui pkg). |
+| A03 | src/ contiene repository Git indipendenti; pkg/ contiene solo i pacchetti materializzati da pkg a partire da pkg-catalog. |
+| A04 | Nessun'altra directory o symlink nella root è assunto: ogni aggiunta richiede una decisione esplicita. Struttura interna sys/ non decisa. |
+| A05 | Schema standard pkg v2, da estendere con librerie js (JavaScript) e so (shared objects nativi). |
+| A06 | Le sole variabili di piattaforma sono m_OSARCH_OS, m_OSARCH_ARCH, m_OSARCH; nessuna altra. |
+| A07 | Le sole aree di state sono conf, data, home, cache, log, run, tmp. |
+| A08 | Mantenere l'impostazione attuale di pkg-catalog e il processo generale di pkg install; definire per bene pkg_integrate e tutte le responsabilità di integrazione di pkg. |
+| A09 | Riprogettare completamente da zero context, state e osarch. Le loro strutture, variabili (eccetto A06), interfacce e assunzioni attuali non costituiscono vincoli. |
+| A10 | Definire prima ruolo e responsabilità di mk coerenti con il resto; rivederne l'implementazione alla fine. |
+
+A01–A10 sono decisioni esplicite dell'operatore. R01 della baseline iniziale si intende come conservazione del risultato del package manager e del processo install, non del contratto attuale di integrazione. R02–R07 rimangono invariati. La fotografia as-is resta evidenza storica, non architettura prescrittiva. Nessun altro task o decisione JS precedente viene modificato automaticamente; riesaminare compatibilità prima di riutilizzare i relativi meccanismi.
+
+## Interpretazioni e punti aperti originari (le correzioni A11–A17 prevalgono)
+- Root minima rappresentata da m, sys/, src/, pkg/; sys/ è interpretata come directory di primo livello. Non si presume state/, bin/, lib/, res/ né symlink globali nella root. La collocazione dello state è aperta, non esclusa in via definitiva.
+- link/lib/js e link/lib/so sono l'estensione naturale proposta dello schema v2, con contratto di export/risoluzione da definire. Non decidere ora header, static libraries, risorse o nuove proiezioni. V1 non è standard target; migrazione/compatibilità legacy da valutare separatamente.
+- m_CONTEXT_OSARCH non è una variabile di piattaforma ammessa nel nuovo modello. Cross-target, rilevamento, validazione e scelta piattaforma da progettare senza introdurre altre variabili di piattaforma.
+- Non assumere scope, profili, identità, istanze, selector current, envelope, variabili o layout state preesistenti. Ruolo/necessità launcher aperti. Conservare solo requisiti e responsabilità decisi.
+- Nessuna architettura completa né implementazione autorizzata.
+
+## Correzioni e vincoli approvati al checkpoint 5
+
+| ID | Vincolo |
+| --- | --- |
+| A11 | Context: stack di directory di ricerca e file env secondo la semantica nativa dei runtime. L'utente decide se sovrapporre context o crearne uno indipendente. La scelta e la compatibilità della combinazione sono responsabilità dell'utente e della conformità del prodotto. Nessuna risoluzione automatica delle collisioni, esclusione delle esportazioni residue, fusione coerente obbligatoria o resolver aggiuntivo. |
+| A12 | State: preferenza attuale per state associato al nome del package, condivisibile tra versioni; non escludere state per versione se opportuno. L'utente deve poter gestire, copiare, creare e selezionare più istanze. Il layout proposto in P01 è rifiutato, nessun nuovo layout approvato. |
+| A13 | In definizione e integrazione del pkg, i percorsi mutabili di default interni a root devono essere protetti/esternalizzati con symlink anche quando il prodotto supporta CLI/env, per avvio accidentale senza configurazione. Il launcher privilegia le possibilità native env/CLI/API, poi gli altri meccanismi quando necessari. |
+| A14 | Fallback per prodotti non configurabili o che bypassano symlink: replicare in cache la struttura di directory della root del pkg con hardlink ai file di payload immutabili, state mutabile esclusivamente in cache, senza modificare il pkg. Rimuovere cache rimuove quello state. Riutilizzare potenzialmente la tecnica per sviluppo: build/compilati in cache, sorgenti sh/js editabili direttamente in tempo reale. |
+| A15 | Nessuna generazione o pubblicazione atomica nella composizione/selezione dei context proposta. Evitare complessità preventiva non motivata; non estendere il vincolo ad altri usi già necessari di atomicità, estranei a questa scelta. |
+| A16 | osarch corrente da env caricato indirettamente dal bootstrap; nessun symlink per la selezione della piattaforma. Restano le sole tre variabili A06. |
+| A17 | Principi: environment first; zero copy quando possibile; state indipendente dalla selezione del software; risoluzione anticipata; eccezioni locali; stesso modello runtime per sviluppo e produzione. |
+
+A11–A17 precisano A01–A10 e R01–R07; le decisioni in conflitto con P01 prevalgono sulla proposta storica. La baseline v002 e P01 restano immutate per tracciabilità.
+
+## Limiti tecnici intrinseci (non nuovi sottosistemi)
+- Hardlink condivide inode e contenuti/metadata: non protegge da scritture in-place sul payload condiviso. I path mutabili identificati nella definizione, inclusi default di configurazione, vanno materializzati come file/directory reali indipendenti in cache, mai hardlink al pkg o link che porti allo state operativo. Eventuali altre symlink del payload vanno trattate secondo il loro significato, non dereferenziate in massa. Hardlink solo sullo stesso filesystem; se non possibile, copia. Non promettere sandbox per software non conforme.
+- Lo state esclusivo in cache è effimero per scelta; se l'utente vuole conservarlo, deve poterlo copiare/salvare esplicitamente in una posizione persistente. Nessuna struttura o politica di pulizia approvata. La cache non va eliminata implicitamente mentre contiene l'unica copia di dati che l'utente desidera mantenere.
+- Per sviluppo, preferire accesso diretto ai sorgenti quando il runtime lo consente. Hardlink a sorgenti permette visibilità in-place, ma editor che sostituiscono inode e aggiunte/eliminazioni non si riflettono automaticamente nella cache; per casi che richiedono albero fisico, aggiornare la vista prima di esecuzione/build quando necessario. Nessuna sincronizzazione continua automatica prescritta. Build output separati da sorgenti e pkg.
+- Il symlink di default esternalizza state, non impedisce all'eseguibile di scrivere altrove. Conformità a contratto del prodotto, non guardia generalizzata.
+- Le indicazioni su cache non impongono hardlink per tutti i prodotti, né aggiungono directory root senza decisione. Il ruolo e il contratto dettagliato di launcher, pkg_integrate, context/state/osarch e mk restano da definire.
+
+
+## Vincolo A18 — portabilità POSIX delle primitive filesystem
+
+Richiesta esplicita operatore, checkpoint 8: i comandi low-level di creazione symlink lista e replica hardlink ricorsiva devono essere rigorosamente POSIX compliant e usare solo utility e opzioni garantite dallo standard POSIX. Non dipendere da GNU Coreutils, Bash o altri strumenti/estensioni non standard. A18 è approvato; la scelta tra uno o due comandi, nome, sintassi e precisa edizione POSIX di riferimento sono ancora aperti. Proposta conservativa: sottoinsieme POSIX.1-2017 anche sui sistemi conformi alle edizioni successive, senza dipendere da utility introdotte soltanto nell'edizione 2024.
+
+
+## Vincolo A19 — utility unica, interfaccia e destinazione
+
+Checkpoint 9: l'operatore approva P05 salvo il nome. Un solo comando con modalità esclusive `-s [-r]` (symlink assoluti per default, relativi con -r) e `-h` (hardlink ricorsivi), sintassi DEST SOURCE..., solo shell/tool/opzioni POSIX. Riferimento conservativo POSIX.1-2017. Utility generica e senza semantica pkg/context/cache. Nessun aggiornamento o cleanup implicito. Nome proposto dall'operatore: lntree, condizionato all'assenza di conflitti. Implementazione autorizzata direttamente sul branch main di m-os, path comandi di sistema, soltanto se il nome va bene. Il controllo ha trovato prodotti esistenti con nome lntree; pertanto condizione non soddisfatta e nessuna modifica al prodotto. Nome alternativo m-lntree proposto, non approvato. Dettagli tecnici restanti da implementare/verificare secondo P04/P05.
+
+
+## Decisione A20 — nome lntree e autorizzazione circoscritta
+
+Checkpoint 10: l'operatore sceglie esplicitamente lntree nonostante i prodotti omonimi individuati, superando la condizione sul nome di A19, e autorizza la realizzazione sul branch main di m-os, path sys/bin. L'autorizzazione riguarda solo l'utility filesystem, non l'implementazione della nuova architettura runtime. Interfaccia e POSIX.1-2017 già approvati in A19.
+
+
+## Decisione A21 — interfaccia definitiva lntree
+
+Checkpoint 11: l'operatore modifica A19 limitatamente alle opzioni CLI. Un solo flag obbligatorio ed esclusivo: -h hardlink ricorsivi, -r symlink relativi, -a symlink assoluti. Sintassi lntree {-h|-r|-a} DEST SOURCE... . Eliminata -s (e -sr); nessuna alias retrocompatibile. Invariati POSIX.1-2017, semantica filesystem e perimetro di implementazione m-os/main. A21 prevale sulle precedenti descrizioni CLI.
+
+
+## Decisioni A22–A24 — livelli package e schema v3
+
+- A22: approvata la separazione concettuale dei tre livelli emersi in P08: pkg = store del software materializzato, non destinato all'esecuzione diretta; pkgv = istanze eseguibili che associano software e state; pkgc = context, selezione/default/provider ed esportazioni/path/env. pkgv e pkgc sono nomi provvisori; collocazione filesystem, identificatori e lifecycle non decisi. Nessuna nuova directory root approvata come layout definitivo. State selezionabile indipendentemente da versione/provider; preservare possibilità di condividere state tra versioni compatibili.
+- A23: ogni evoluzione del contratto/schema pkg-catalog, anche marginale, va introdotta in v3, non alterando gli schemi v1/v2. A05 è precisato: v2 base di riferimento, v3 nuovo target; estensioni link/lib/js e link/lib/so in v3. Non implica congelamento dei normali aggiornamenti di contenuto del catalogo compatibili con gli schemi storici.
+- A24: v3 mantiene state-map/ come dichiarazione nel catalogo; la proiezione materializzata dello state è denominata state/ anziché var/. I link relativi da root verso state devono essere predisposti coerentemente con la profondità del path. I nomi e le strutture dello state globale e dei riferimenti di default rimangono aperti.
+
+Decisioni esplicite dell'operatore al checkpoint 15, consolidate come vincoli di progetto. Nessuna approvazione di dettagli ulteriori o autorizzazione alla modifica di m-os/pkg-catalog. Compatibilità, migrazione e contratti di integrazione/selezione da progettare.
+
+
+## Decisione A25 — materializzazione completa dello state
+
+Checkpoint 16: l'operatore stabilisce che state/ nello store e nelle nuove istanze contenga inizialmente lo state di default e, in ogni caso, tutte le sette sottodirectory delle aree (conf, data, home, cache, log, run, tmp), anche vuote. La mappatura dello state deve essere materializzata integralmente: può comprendere file e directory distinti, percorsi annidati e destinazioni che non coincidono con il percorso originale nella root. I symlink relativi della root devono avere destinazioni predisposte coerentemente con la mappatura. Non rinviare la preparazione al primo avvio. Per nuove istanze i dati mutabili sono copie indipendenti o appartenenti allo state esplicitamente selezionato, mai hardlink al default dello store. Il requisito iniziale non implica azzerare uno state già esistente o selezionato. Struttura esatta del descrittore v3, gestione dei contenuti iniziali mancanti e ruolo di default/ rispetto a state/ da definire; non inventare file di configurazione vuoti o cambiare il tipo degli oggetti implicitamente. Nessuna autorizzazione alla modifica dei prodotti.
+
+
+## Decisione A26 — state uniforme e rimozione di default/
+
+Checkpoint 17: l'operatore approva l'eliminazione di default/ nello schema v3 e introduce state/ anche nel pkg-catalog v3, per uniformare il modello. state-map/ resta la dichiarazione della mappatura, necessaria alla creazione dei symlink durante l'installazione, senza responsabilità di risoluzione a runtime. state/ nel catalogo contiene i contenuti iniziali dichiarati dal catalogo; state/ nello store contiene lo state di fabbrica completamente materializzato e costituisce il template; state/ nell'istanza contiene lo state operativo iniziale o quello selezionato. Nessuna directory default/ separata in v3. A25 resta valido: sette aree sempre presenti nella materializzazione, mapping completo, nessuna condivisione involontaria di dati mutabili. La mappa deve essere risolta in fase di installazione, non di avvio. Il formato preciso della mappa, la composizione fra contenuti originali dell'artefatto e contenuti state/ forniti dal catalogo (inclusa precedenza in caso di sovrapposizioni), la rappresentazione dei percorsi/dir vuote nel catalogo Git e l'eventuale conservazione diagnostica del descrittore non sono ancora decisi. Nessuna modifica agli schemi v1/v2 o ai prodotti autorizzata.

@@ -84,3 +84,7 @@ source:
 ### EV-0015 — 2026-12-09T13:57:57.936+01:00 — Materializzazione completa dello state
 - Fonte: checkpoint 16. Operatore definisce state/ iniziale di default nello store e nelle istanze, tutte le sette aree sempre presenti, materializzazione integrale dei percorsi mappati anche non lineari.
 - [Baseline v009](baseline-v009.md), A25; [P10](state-materialization-p10.md). Distinzione dati iniziali e state esistente, niente hardlink mutabili. Formato mapping v3 e ruolo default/ aperti. Nessuna modifica prodotto o test; fase specification invariata.
+
+### EV-0016 — 2026-12-09T14:07:13.734+01:00 — State uniforme dal catalogo alle istanze
+- Fonte: checkpoint 17. Operatore approva rimozione default/, state/ anche in pkg-catalog v3, state-map/ per generare i symlink durante installazione.
+- [Baseline v010](baseline-v010.md), A26; [P11](uniform-state-p11.md). Formato mapping, composizione dei default dell'archivio e del catalogo, directory vuote e metadati diagnostici da definire. Nessun codice prodotto o test; fase specification invariata.

@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 16
-    relation: "complete initial state materialization at checkpoint 16"
+    source_checkpoint: 17
+    relation: "uniform state directory and removal of default at checkpoint 17"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T13:57:57.936+01:00 / checkpoint 16"
+  revision: "2026-12-09T14:07:13.734+01:00 / checkpoint 17"
 parent: null
 depends_on: []
 active_plan: null
@@ -85,7 +85,7 @@ Fase specification; fotografia statica iniziale completata; vincoli A01–A17 ap
 ## Relazioni
 Root indipendente; nessuna dipendenza formale imposta. Coordinare con [m-os-context-js-libs](../m-os-context-js-libs/task-state.md), [rsudo-deploy](../rsudo-deploy/task-state.md), [m-os-shell-libs](../m-os-shell-libs/task-state.md) e [textedit-app-service](../textedit-app-service/task-state.md). I primi due forniscono rispettivamente evidenze JS e caso shell. Nessuna modifica alle loro decisioni o stato; eventuale dipendenza formale da valutare dopo analisi.
 
-Baseline attiva [v009](baseline-v009.md), [v008](baseline-v008.md) storica, [v007](baseline-v007.md) storica, [v006](baseline-v006.md) storica, [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0015. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
+Baseline attiva [v010](baseline-v010.md), [v009](baseline-v009.md) storica, [v008](baseline-v008.md) storica, [v007](baseline-v007.md) storica, [v006](baseline-v006.md) storica, [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0016. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
 
 [Proposta P04 — primitive filesystem](filesystem-primitives-p04.md): chiarimento operatore su due primitive generiche low-level, symlink lista e hardlink ricorsivo; nomi e dettagli ancora aperti. 
 
@@ -137,3 +137,10 @@ Decisioni esplicite dell'operatore al checkpoint 15, consolidate come vincoli di
 Checkpoint 16: l'operatore stabilisce che state/ nello store e nelle nuove istanze contenga inizialmente lo state di default e, in ogni caso, tutte le sette sottodirectory delle aree (conf, data, home, cache, log, run, tmp), anche vuote. La mappatura dello state deve essere materializzata integralmente: può comprendere file e directory distinti, percorsi annidati e destinazioni che non coincidono con il percorso originale nella root. I symlink relativi della root devono avere destinazioni predisposte coerentemente con la mappatura. Non rinviare la preparazione al primo avvio. Per nuove istanze i dati mutabili sono copie indipendenti o appartenenti allo state esplicitamente selezionato, mai hardlink al default dello store. Il requisito iniziale non implica azzerare uno state già esistente o selezionato. Struttura esatta del descrittore v3, gestione dei contenuti iniziali mancanti e ruolo di default/ rispetto a state/ da definire; non inventare file di configurazione vuoti o cambiare il tipo degli oggetti implicitamente. Nessuna autorizzazione alla modifica dei prodotti.
 
 [P10](state-materialization-p10.md): struttura ed esempio operatore, contratto inizializzazione store/istanze; formato mapping v3 e ruolo default/ aperti.
+
+
+## Decisione A26 — state uniforme e rimozione di default/
+
+Checkpoint 17: l'operatore approva l'eliminazione di default/ nello schema v3 e introduce state/ anche nel pkg-catalog v3, per uniformare il modello. state-map/ resta la dichiarazione della mappatura, necessaria alla creazione dei symlink durante l'installazione, senza responsabilità di risoluzione a runtime. state/ nel catalogo contiene i contenuti iniziali dichiarati dal catalogo; state/ nello store contiene lo state di fabbrica completamente materializzato e costituisce il template; state/ nell'istanza contiene lo state operativo iniziale o quello selezionato. Nessuna directory default/ separata in v3. A25 resta valido: sette aree sempre presenti nella materializzazione, mapping completo, nessuna condivisione involontaria di dati mutabili. La mappa deve essere risolta in fase di installazione, non di avvio. Il formato preciso della mappa, la composizione fra contenuti originali dell'artefatto e contenuti state/ forniti dal catalogo (inclusa precedenza in caso di sovrapposizioni), la rappresentazione dei percorsi/dir vuote nel catalogo Git e l'eventuale conservazione diagnostica del descrittore non sono ancora decisi. Nessuna modifica agli schemi v1/v2 o ai prodotti autorizzata.
+
+[P11](uniform-state-p11.md): state/ uniforme dal catalogo allo store alle istanze; default/ eliminata per v3. Formato mapping e composizione factory aperti.

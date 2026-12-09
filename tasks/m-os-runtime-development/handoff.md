@@ -10,16 +10,16 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 16
-    relation: "complete initial state materialization at checkpoint 16"
+    source_checkpoint: 17
+    relation: "uniform state directory and removal of default at checkpoint 17"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T13:57:57.936+01:00 / checkpoint 16"
+  revision: "2026-12-09T14:07:13.734+01:00 / checkpoint 17"
 ---
 
 # Handoff — m-os — architettura runtime e ambiente di sviluppo
 
-Task task:m-os-runtime-development; phase specification; checkpoint 16; ultimo evento EV-0015. Baseline attiva [v009](baseline-v009.md), [specifica](task-specification.md), [stato](task-state.md), [log](task-log.md). Nessun piano attivo.
+Task task:m-os-runtime-development; phase specification; checkpoint 17; ultimo evento EV-0016. Baseline attiva [v010](baseline-v010.md), [specifica](task-specification.md), [stato](task-state.md), [log](task-log.md). Nessun piano attivo.
 
 ## Ultimo risultato
 Correzioni esplicite A11–A17: [P02](context-state-proposal-p02.md). Stack nativo scelto dall'utente o context indipendente; nessun resolver/coerenza automatica o generazioni atomiche. State per nome preferito per ora, layout rifiutato, gestione istanze/copie; symlink per default mutabili root; priorità env/CLI; cache fisica con hardlink payload immutabile e state proprio, sviluppo sorgente/build; osarch env senza symlink. P01 storico non prescrittivo. Nessuna modifica o test prodotto.
@@ -47,6 +47,9 @@ lntree consegnato, CLI definitiva -h/-r/-a obbligatorie ed esclusive; -s elimina
 
 ## Materializzazione state
 [P10](state-materialization-p10.md): A25 approvato. Store e nuove istanze con default state completo, sette aree sempre presenti, materializzazione integrale mapping file/dir anche non lineari. No hardlink dei dati mutabili o reset di state esistenti. Formato state-map v3 e ruolo default/ ancora da definire.
+
+## State uniforme
+[P11](uniform-state-p11.md): A26 approvato. v3 senza default/, state/ anche nel catalogo, state-map/ per mapping/symlink install-time, state/ store template e state/ istanza operativo. Composizione dei dati factory e formato mapping aperti. Nessuna modifica ai prodotti.
 
 ## Next
 Definire responsabilità e layout minimali dei tre scenari package normale/cache privata/sviluppo, contratto pkg_integrate, state/context/osarch, mk coerente. Non introdurre nuovi path root o protezioni speculative. Considerare i limiti intrinseci degli hardlink senza sistemi aggiuntivi. Layout state e API non approvati, nessuna implementazione autorizzata.

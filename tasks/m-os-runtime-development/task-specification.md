@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 16
-    relation: "complete initial state materialization at checkpoint 16"
+    source_checkpoint: 17
+    relation: "uniform state directory and removal of default at checkpoint 17"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T13:57:57.936+01:00 / checkpoint 16"
+  revision: "2026-12-09T14:07:13.734+01:00 / checkpoint 17"
 ---
 
 # Specifica — m-os — architettura runtime e ambiente di sviluppo
@@ -102,6 +102,10 @@ Decisioni esplicite dell'operatore al checkpoint 15, consolidate come vincoli di
 ## Decisione A25 — materializzazione completa dello state
 
 Checkpoint 16: l'operatore stabilisce che state/ nello store e nelle nuove istanze contenga inizialmente lo state di default e, in ogni caso, tutte le sette sottodirectory delle aree (conf, data, home, cache, log, run, tmp), anche vuote. La mappatura dello state deve essere materializzata integralmente: può comprendere file e directory distinti, percorsi annidati e destinazioni che non coincidono con il percorso originale nella root. I symlink relativi della root devono avere destinazioni predisposte coerentemente con la mappatura. Non rinviare la preparazione al primo avvio. Per nuove istanze i dati mutabili sono copie indipendenti o appartenenti allo state esplicitamente selezionato, mai hardlink al default dello store. Il requisito iniziale non implica azzerare uno state già esistente o selezionato. Struttura esatta del descrittore v3, gestione dei contenuti iniziali mancanti e ruolo di default/ rispetto a state/ da definire; non inventare file di configurazione vuoti o cambiare il tipo degli oggetti implicitamente. Nessuna autorizzazione alla modifica dei prodotti.
+
+## Decisione A26 — state uniforme e rimozione di default/
+
+Checkpoint 17: l'operatore approva l'eliminazione di default/ nello schema v3 e introduce state/ anche nel pkg-catalog v3, per uniformare il modello. state-map/ resta la dichiarazione della mappatura, necessaria alla creazione dei symlink durante l'installazione, senza responsabilità di risoluzione a runtime. state/ nel catalogo contiene i contenuti iniziali dichiarati dal catalogo; state/ nello store contiene lo state di fabbrica completamente materializzato e costituisce il template; state/ nell'istanza contiene lo state operativo iniziale o quello selezionato. Nessuna directory default/ separata in v3. A25 resta valido: sette aree sempre presenti nella materializzazione, mapping completo, nessuna condivisione involontaria di dati mutabili. La mappa deve essere risolta in fase di installazione, non di avvio. Il formato preciso della mappa, la composizione fra contenuti originali dell'artefatto e contenuti state/ forniti dal catalogo (inclusa precedenza in caso di sovrapposizioni), la rappresentazione dei percorsi/dir vuote nel catalogo Git e l'eventuale conservazione diagnostica del descrittore non sono ancora decisi. Nessuna modifica agli schemi v1/v2 o ai prodotti autorizzata.
 
 ## Contratto da definire
 - Runtime installato: layout, path di ricerca e relativa precedenza, environment e state, risoluzione/compatibilità delle versioni, ciclo di vita e responsabilità di pkg/context/mk/launcher.
