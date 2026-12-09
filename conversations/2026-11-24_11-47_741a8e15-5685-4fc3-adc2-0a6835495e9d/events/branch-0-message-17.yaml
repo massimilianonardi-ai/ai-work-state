@@ -1,0 +1,7 @@
+event: operator_pause
+branch_id: 0
+message_id: 17
+task: "task:rsudo-deploy"
+task_event: EV-0023
+execution_paused: true
+resume_requires_operator: true
