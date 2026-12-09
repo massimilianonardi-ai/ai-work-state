@@ -65,3 +65,7 @@ source:
 ### EV-0010 — 2026-12-09T12:46:11+01:00 — Consegna lntree
 - Fonte: checkpoint 10, nome lntree confermato nonostante omonimie; autorizzazione esplicita limitata alla utility su m-os/main sys/bin. [Baseline v006](baseline-v006.md), A20.
 - [Consegna](lntree-delivery.md): commit d81d7ae281639d233b7bcc1e6253d3d2d1ded686 verificato; comando, manuale e test in repo; blob comando/test uguali ai testati localmente; suite PASS sotto Dash, Bash POSIX e BusyBox sh. Nessuna CI, macOS/Windows, bootstrap m o installazione verificati. Altri componenti e task correlati invariati. Fase specification del task principale invariata.
+
+### EV-0011 — 2026-12-09T12:56:06+01:00 — Semplificazione CLI lntree
+- Fonte: checkpoint 11, richiesta esplicita -h/-r/-a esclusivi. [Baseline v007](baseline-v007.md), A21.
+- Commit m-os/main 93295d8626a9fd00fcc4776a73442c1a04165a14; aggiornati comando, manuale e test, verificati ref/blob/mode. Suite locale PASS sh/Dash/Bash POSIX/BusyBox sh, controllo target e opzioni. Nessuna CI/test host utente o altri componenti modificati. Fase specification del task principale invariata.

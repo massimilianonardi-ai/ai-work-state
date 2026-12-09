@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 10
-    relation: "lntree implementation approved and delivered at checkpoint 10"
+    source_checkpoint: 11
+    relation: "lntree CLI simplification approved and delivered at checkpoint 11"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T12:46:11+01:00 / checkpoint 10"
+  revision: "2026-12-09T12:56:06+01:00 / checkpoint 11"
 ---
 
 # Specifica — m-os — architettura runtime e ambiente di sviluppo
@@ -86,6 +86,10 @@ Checkpoint 9: l'operatore approva P05 salvo il nome. Un solo comando con modalit
 ## Decisione A20 — nome lntree e autorizzazione circoscritta
 
 Checkpoint 10: l'operatore sceglie esplicitamente lntree nonostante i prodotti omonimi individuati, superando la condizione sul nome di A19, e autorizza la realizzazione sul branch main di m-os, path sys/bin. L'autorizzazione riguarda solo l'utility filesystem, non l'implementazione della nuova architettura runtime. Interfaccia e POSIX.1-2017 già approvati in A19.
+
+## Decisione A21 — interfaccia definitiva lntree
+
+Checkpoint 11: l'operatore modifica A19 limitatamente alle opzioni CLI. Un solo flag obbligatorio ed esclusivo: -h hardlink ricorsivi, -r symlink relativi, -a symlink assoluti. Sintassi lntree {-h|-r|-a} DEST SOURCE... . Eliminata -s (e -sr); nessuna alias retrocompatibile. Invariati POSIX.1-2017, semantica filesystem e perimetro di implementazione m-os/main. A21 prevale sulle precedenti descrizioni CLI.
 
 ## Contratto da definire
 - Runtime installato: layout, path di ricerca e relativa precedenza, environment e state, risoluzione/compatibilità delle versioni, ciclo di vita e responsabilità di pkg/context/mk/launcher.

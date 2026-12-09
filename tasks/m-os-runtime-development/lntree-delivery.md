@@ -18,3 +18,13 @@ sh -n eseguito con esito 0. Suite shell locale PASS sotto Dash, Bash --posix, Bu
 
 ## Next
 Continuare disegno runtime e definire layout state/context, pkg_integrate, ruoli mk/launcher. lntree disponibile come primitiva, non è ancora invocata dai componenti.
+
+## Revisione checkpoint 11 — CLI -h/-r/-a
+
+Autorizzazione esplicita operatore, A21. Commit m-os/main 93295d8626a9fd00fcc4776a73442c1a04165a14 (base d81d7ae281639d233b7bcc1e6253d3d2d1ded686).
+- sys/bin/lntree, 100755, blob d72e1682bfd5aa56933d49ce0ed25f70fe10d3c0.
+- sys/manual/lntree, 100644, blob a348b5a640b7ccacd0e8c49a03c2d4249bcd7013.
+- .github/scripts/lntree-test.sh, 100755, blob 2679f99c75edca39be0cceb92eb129c25ec00d2b.
+- Sostituzione dell'interfaccia precedente: tre modalità esclusive -h/-r/-a. Eliminato -s; nessuna modifica alle primitive di linking, ricorsione o errori filesystem.
+- Verificati localmente sintassi sh -n, suite funzionale con sh/Dash/Bash --posix/BusyBox sh, modalità mancanti/incompatibili/ripetute e rifiuto vecchia sintassi, verifica stringhe target assolute/relative con Python (solo strumento di test, non dipendenza). Tutti PASS. Blob comando e test confrontati con git hash-object dei file eseguiti localmente; HEAD, contenuti e mode verificati in remoto. Linux soltanto; CI, macOS/Windows e bootstrap m non testati.
+- Nessun altro file prodotto modificato. La nuova CLI sostituisce le precedenti descrizioni di questa consegna.

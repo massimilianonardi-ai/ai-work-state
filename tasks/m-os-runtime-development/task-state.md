@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 10
-    relation: "lntree implementation approved and delivered at checkpoint 10"
+    source_checkpoint: 11
+    relation: "lntree CLI simplification approved and delivered at checkpoint 11"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T12:46:11+01:00 / checkpoint 10"
+  revision: "2026-12-09T12:56:06+01:00 / checkpoint 11"
 parent: null
 depends_on: []
 active_plan: null
@@ -85,7 +85,7 @@ Fase specification; fotografia statica iniziale completata; vincoli A01–A17 ap
 ## Relazioni
 Root indipendente; nessuna dipendenza formale imposta. Coordinare con [m-os-context-js-libs](../m-os-context-js-libs/task-state.md), [rsudo-deploy](../rsudo-deploy/task-state.md), [m-os-shell-libs](../m-os-shell-libs/task-state.md) e [textedit-app-service](../textedit-app-service/task-state.md). I primi due forniscono rispettivamente evidenze JS e caso shell. Nessuna modifica alle loro decisioni o stato; eventuale dipendenza formale da valutare dopo analisi.
 
-Baseline attiva [v006](baseline-v006.md), [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0010. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
+Baseline attiva [v007](baseline-v007.md), [v006](baseline-v006.md) storica, [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0011. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
 
 [Proposta P04 — primitive filesystem](filesystem-primitives-p04.md): chiarimento operatore su due primitive generiche low-level, symlink lista e hardlink ricorsivo; nomi e dettagli ancora aperti. 
 
@@ -108,3 +108,10 @@ Checkpoint 9: l'operatore approva P05 salvo il nome. Un solo comando con modalit
 Checkpoint 10: l'operatore sceglie esplicitamente lntree nonostante i prodotti omonimi individuati, superando la condizione sul nome di A19, e autorizza la realizzazione sul branch main di m-os, path sys/bin. L'autorizzazione riguarda solo l'utility filesystem, non l'implementazione della nuova architettura runtime. Interfaccia e POSIX.1-2017 già approvati in A19.
 
 [Consegna lntree](lntree-delivery.md): m-os/main d81d7ae281639d233b7bcc1e6253d3d2d1ded686, tre file verificati, suite locale PASS; nessuna CI/test host utente. Task principale resta specification.
+
+
+## Decisione A21 — interfaccia definitiva lntree
+
+Checkpoint 11: l'operatore modifica A19 limitatamente alle opzioni CLI. Un solo flag obbligatorio ed esclusivo: -h hardlink ricorsivi, -r symlink relativi, -a symlink assoluti. Sintassi lntree {-h|-r|-a} DEST SOURCE... . Eliminata -s (e -sr); nessuna alias retrocompatibile. Invariati POSIX.1-2017, semantica filesystem e perimetro di implementazione m-os/main. A21 prevale sulle precedenti descrizioni CLI.
+
+Revisione utility consegnata su m-os/main 93295d8626a9fd00fcc4776a73442c1a04165a14. [Consegna aggiornata](lntree-delivery.md). Test locali PASS e readback verificato; architettura generale invariata.

@@ -1,0 +1,10 @@
+chat_id: 2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380
+branch_id: 0
+message_id: 11
+timestamp: "2026-12-09T12:56:06+01:00"
+event: baseline_revised_and_utility_delivered
+task: "task:m-os-runtime-development"
+phase: specification
+baseline: baseline-v007.md
+product_commit: 93295d8626a9fd00fcc4776a73442c1a04165a14
+summary: "Operator approved exclusive -h/-r/-a lntree modes; command, manual and tests updated and verified."
