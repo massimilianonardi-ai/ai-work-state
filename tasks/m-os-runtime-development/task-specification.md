@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 18
-    relation: "state-map pairs and catalog state precedence at checkpoint 18"
+    source_checkpoint: 19
+    relation: "state-map precedence triples at checkpoint 19"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T14:20:05.660+01:00 / checkpoint 18"
+  revision: "2026-12-09T14:26:40.192+01:00 / checkpoint 19"
 ---
 
 # Specifica — m-os — architettura runtime e ambiente di sviluppo
@@ -110,6 +110,10 @@ Checkpoint 17: l'operatore approva l'eliminazione di default/ nello schema v3 e 
 ## Decisione A27 — state-map a coppie e state iniziale autorevole
 
 Checkpoint 18. L'operatore definisce state-map come elenco di coppie (sorgente, destinazione). La sorgente è un percorso relativo a root/ del pkg, la destinazione un percorso relativo a state/ del pkg (il secondo riferimento a "sorgente" nel messaggio è interpretato come destinazione, coerentemente con la coppia e gli esempi precedenti). Durante installazione/materializzazione, il path sorgente nel payload viene rimosso e sostituito dal symlink relativo verso la destinazione materializzata in state/. Il contenuto state/ dichiarato nel catalogo v3 è la fonte autorevole del default state; nessun recupero, estrazione, fusione, confronto o fallback implicito dai contenuti dello state presenti nel payload. La responsabilità di predisporre default equivalenti all'originale oppure volutamente diversi, funzionanti e coerenti con gli altri pkg (es. hotkey omogenee), è del preparatore del pkg. A25–A26 restano validi: tutte e sette le aree e tutte le destinazioni necessarie predisposte in installazione, nessun default/ in v3, dati mutabili indipendenti nelle istanze salvo condivisione di state esplicitamente selezionato. Il formato di serializzazione delle coppie, la rappresentazione di directory vuote nel catalogo Git e il comportamento per una mappa incompleta/malformata sono dettagli ancora da definire; non inventare file di configurazione mancanti. Nessuna autorizzazione alla modifica di m-os o pkg-catalog.
+
+## Decisione A28 — state-map a terne con precedenza per mapping
+
+Checkpoint 19: l'operatore rivede A27 per la precedenza dello state. state-map è un elenco di terne (precedence-flag, sorgente relativa a root/, destinazione relativa a state/). Il flag stabilisce se l'eventuale oggetto originale del payload prevale sul default del catalogo oppure viceversa. A28 sostituisce le affermazioni precedenti di precedenza esclusiva del catalogo e di assenza assoluta di recupero dal payload: il recupero del payload è ora esplicitamente selezionabile per mapping. Invariati la sostituzione del path sorgente con symlink relativo, state/ come unico template materializzato nello store, sette aree sempre presenti, divieto di duplicazione default/, distinzione store/instance/context e responsabilità del preparatore per coerenza applicativa. Nomi/valori del flag, comportamento puntuale se un oggetto manca o entrambi mancano, semantica sostituzione intero albero vs merge, formato di serializzazione, caratteri ammessi e dettagli dei path sono ancora da approvare. Nessuna modifica prodotto autorizzata.
 
 ## Contratto da definire
 - Runtime installato: layout, path di ricerca e relativa precedenza, environment e state, risoluzione/compatibilità delle versioni, ciclo di vita e responsabilità di pkg/context/mk/launcher.

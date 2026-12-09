@@ -10,16 +10,16 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 18
-    relation: "state-map pairs and catalog state precedence at checkpoint 18"
+    source_checkpoint: 19
+    relation: "state-map precedence triples at checkpoint 19"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T14:20:05.660+01:00 / checkpoint 18"
+  revision: "2026-12-09T14:26:40.192+01:00 / checkpoint 19"
 ---
 
 # Handoff — m-os — architettura runtime e ambiente di sviluppo
 
-Task task:m-os-runtime-development; phase specification; checkpoint 18; ultimo evento EV-0017. Baseline attiva [v011](baseline-v011.md), [specifica](task-specification.md), [stato](task-state.md), [log](task-log.md). Nessun piano attivo.
+Task task:m-os-runtime-development; phase specification; checkpoint 19; ultimo evento EV-0018. Baseline attiva [v012](baseline-v012.md), [specifica](task-specification.md), [stato](task-state.md), [log](task-log.md). Nessun piano attivo.
 
 ## Ultimo risultato
 Correzioni esplicite A11–A17: [P02](context-state-proposal-p02.md). Stack nativo scelto dall'utente o context indipendente; nessun resolver/coerenza automatica o generazioni atomiche. State per nome preferito per ora, layout rifiutato, gestione istanze/copie; symlink per default mutabili root; priorità env/CLI; cache fisica con hardlink payload immutabile e state proprio, sviluppo sorgente/build; osarch env senza symlink. P01 storico non prescrittivo. Nessuna modifica o test prodotto.
@@ -53,6 +53,9 @@ lntree consegnato, CLI definitiva -h/-r/-a obbligatorie ed esclusive; -s elimina
 
 ## State-map e precedenza
 [P12](state-map-catalog-precedence-p12.md): A27 approvato. Coppie sorgente relativa root/, destinazione relativa state/; rimozione sorgente e sostituzione symlink relativo in installazione. Catalogo state/ autorevole, nessun recupero/merge payload, preparatore responsabile default. Serializzazione e target mancanti aperti. Nessuna modifica prodotto.
+
+## Revisione state-map
+[P13](state-map-triples-format-p13.md): A28 approvata, state-map a terne con precedenza per mapping, sostituisce la precedenza esclusiva del catalogo di A27/P12. Proposta r/s, intero oggetto e fallback se uno solo presente, file TSV con path testuali esclusi NUL/TAB/CR/LF. Formato, flag concreti e trattamento oggetti mancanti da approvare. Nessuna modifica prodotto.
 
 ## Next
 Definire responsabilità e layout minimali dei tre scenari package normale/cache privata/sviluppo, contratto pkg_integrate, state/context/osarch, mk coerente. Non introdurre nuovi path root o protezioni speculative. Considerare i limiti intrinseci degli hardlink senza sistemi aggiuntivi. Layout state e API non approvati, nessuna implementazione autorizzata.

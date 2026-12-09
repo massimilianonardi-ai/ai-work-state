@@ -92,3 +92,7 @@ source:
 ### EV-0017 — 2026-12-09T14:20:05.660+01:00 — State-map a coppie e precedenza del catalogo
 - Fonte: checkpoint 18. Operatore definisce coppie root-relative/state-relative, rimozione oggetto sorgente e sostituzione con symlink; default state del catalogo autorevole, preparatore responsabile dei contenuti equivalenti o personalizzati.
 - [Baseline v011](baseline-v011.md), A27; [P12](state-map-catalog-precedence-p12.md). Nessun recupero/merge del payload. Modello logico definito; formato fisico e target mancanti ancora aperti. Nessun codice prodotto o test; fase specification invariata.
+
+### EV-0018 — 2026-12-09T14:26:40.192+01:00 — State-map a terne con precedenza
+- Fonte: checkpoint 19. Operatore modifica A27: precedenza configurabile per mapping, terne flag/sorgente/destinazione. [Baseline v012](baseline-v012.md), A28.
+- [P13](state-map-triples-format-p13.md): proposta flag r/s, precedenza intero oggetto con fallback se un solo oggetto esiste, TSV senza escape con path testuali esclusi NUL/TAB/CR/LF. Regole di target mancanti e formato ancora da approvare. Nessun codice prodotto o test; fase specification invariata.

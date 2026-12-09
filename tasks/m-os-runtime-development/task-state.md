@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 18
-    relation: "state-map pairs and catalog state precedence at checkpoint 18"
+    source_checkpoint: 19
+    relation: "state-map precedence triples at checkpoint 19"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T14:20:05.660+01:00 / checkpoint 18"
+  revision: "2026-12-09T14:26:40.192+01:00 / checkpoint 19"
 parent: null
 depends_on: []
 active_plan: null
@@ -85,7 +85,7 @@ Fase specification; fotografia statica iniziale completata; vincoli A01–A17 ap
 ## Relazioni
 Root indipendente; nessuna dipendenza formale imposta. Coordinare con [m-os-context-js-libs](../m-os-context-js-libs/task-state.md), [rsudo-deploy](../rsudo-deploy/task-state.md), [m-os-shell-libs](../m-os-shell-libs/task-state.md) e [textedit-app-service](../textedit-app-service/task-state.md). I primi due forniscono rispettivamente evidenze JS e caso shell. Nessuna modifica alle loro decisioni o stato; eventuale dipendenza formale da valutare dopo analisi.
 
-Baseline attiva [v011](baseline-v011.md), [v010](baseline-v010.md) storica, [v009](baseline-v009.md) storica, [v008](baseline-v008.md) storica, [v007](baseline-v007.md) storica, [v006](baseline-v006.md) storica, [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0017. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
+Baseline attiva [v012](baseline-v012.md), [v011](baseline-v011.md) storica, [v010](baseline-v010.md) storica, [v009](baseline-v009.md) storica, [v008](baseline-v008.md) storica, [v007](baseline-v007.md) storica, [v006](baseline-v006.md) storica, [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0018. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
 
 [Proposta P04 — primitive filesystem](filesystem-primitives-p04.md): chiarimento operatore su due primitive generiche low-level, symlink lista e hardlink ricorsivo; nomi e dettagli ancora aperti. 
 
@@ -151,3 +151,10 @@ Checkpoint 17: l'operatore approva l'eliminazione di default/ nello schema v3 e 
 Checkpoint 18. L'operatore definisce state-map come elenco di coppie (sorgente, destinazione). La sorgente è un percorso relativo a root/ del pkg, la destinazione un percorso relativo a state/ del pkg (il secondo riferimento a "sorgente" nel messaggio è interpretato come destinazione, coerentemente con la coppia e gli esempi precedenti). Durante installazione/materializzazione, il path sorgente nel payload viene rimosso e sostituito dal symlink relativo verso la destinazione materializzata in state/. Il contenuto state/ dichiarato nel catalogo v3 è la fonte autorevole del default state; nessun recupero, estrazione, fusione, confronto o fallback implicito dai contenuti dello state presenti nel payload. La responsabilità di predisporre default equivalenti all'originale oppure volutamente diversi, funzionanti e coerenti con gli altri pkg (es. hotkey omogenee), è del preparatore del pkg. A25–A26 restano validi: tutte e sette le aree e tutte le destinazioni necessarie predisposte in installazione, nessun default/ in v3, dati mutabili indipendenti nelle istanze salvo condivisione di state esplicitamente selezionato. Il formato di serializzazione delle coppie, la rappresentazione di directory vuote nel catalogo Git e il comportamento per una mappa incompleta/malformata sono dettagli ancora da definire; non inventare file di configurazione mancanti. Nessuna autorizzazione alla modifica di m-os o pkg-catalog.
 
 [P12](state-map-catalog-precedence-p12.md): contratto logico coppie e precedenza esclusiva catalogo approvati; serializzazione e target mancanti da precisare.
+
+
+## Decisione A28 — state-map a terne con precedenza per mapping
+
+Checkpoint 19: l'operatore rivede A27 per la precedenza dello state. state-map è un elenco di terne (precedence-flag, sorgente relativa a root/, destinazione relativa a state/). Il flag stabilisce se l'eventuale oggetto originale del payload prevale sul default del catalogo oppure viceversa. A28 sostituisce le affermazioni precedenti di precedenza esclusiva del catalogo e di assenza assoluta di recupero dal payload: il recupero del payload è ora esplicitamente selezionabile per mapping. Invariati la sostituzione del path sorgente con symlink relativo, state/ come unico template materializzato nello store, sette aree sempre presenti, divieto di duplicazione default/, distinzione store/instance/context e responsabilità del preparatore per coerenza applicativa. Nomi/valori del flag, comportamento puntuale se un oggetto manca o entrambi mancano, semantica sostituzione intero albero vs merge, formato di serializzazione, caratteri ammessi e dettagli dei path sono ancora da approvare. Nessuna modifica prodotto autorizzata.
+
+[P13](state-map-triples-format-p13.md): terne approvate; flag r/s, TSV con path testuali esclusi NUL/TAB/CR/LF e precedenza intero oggetto proposti, non approvati. P12 precedenza esclusiva storica/superata.
