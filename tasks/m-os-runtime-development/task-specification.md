@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 20
-    relation: "approved state-map v3 contract at checkpoint 20"
+    source_checkpoint: 21
+    relation: "context layout and environment proposal at checkpoint 21"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T14:29:33.046+01:00 / checkpoint 20"
+  revision: "2026-12-09T14:58:38.473+01:00 / checkpoint 21"
 ---
 
 # Specifica — m-os — architettura runtime e ambiente di sviluppo
@@ -118,6 +118,9 @@ Checkpoint 19: l'operatore rivede A27 per la precedenza dello state. state-map �
 ## Decisione A29 — contratto state-map v3 approvato
 
 Checkpoint 20: l'operatore approva integralmente P13 e la proposta sullo slash finale del checkpoint 19. Il file state-map è TSV, tre campi non vuoti per riga (flag, sorgente relativa a root/, destinazione relativa a state/), separati da due TAB letterali, terminatore LF, senza quoting, escaping o valutazione shell. Flag r: prevale root/payload; s: prevale state/catalogo. Se un solo oggetto esiste, utilizzare quello; se entrambi esistono, scegliere integralmente l'oggetto prevalente, anche per directory, senza merge. Se nessuno esiste, lo slash finale nella destinazione dichiara directory da creare; senza slash e in assenza di entrambi gli oggetti, errore, non creare un file vuoto arbitrariamente. Le sette aree obbligatorie sono sempre directory. Path testuali con spazi, accenti, punteggiatura e backslash letterali ammessi; esclusi NUL/TAB/CR/LF. Path relativi confinati alle rispettive root; nessuna uscita tramite .. o altri meccanismi. Lettura mediante shell POSIX.1-2017, IFS= read -r e separazione esplicita dei campi, nessuna dipendenza da parser esterno. Materializzazione completa durante installazione, sostituzione del sorgente con symlink relativo, nessuna interpretazione a runtime. A29 risolve le alternative di precedenza, serializzazione e target mancanti di A28/P13. La convenzione slash finale è sul target, non sul nome del symlink da creare. Dettagli minori di parsing (commenti/righe vuote, normalizzazione), gestione delle mappe incompatibili e implementazione rimangono da definire; non sono necessarie ulteriori scelte di principio sul modello. Nessuna autorizzazione alla modifica dei prodotti; fase specification invariata.
+
+## Proposta context (non approvata)
+[P15](context-selection-environment-p15.md): layout candidato pkgc/<nome>/{pkg,provider,bin,lib,env}; selezioni istanze e provider tramite symlink; proiezioni derivate e preparazione esplicita, env condiviso distinto da env applicativo; caricamento nativo, no resolver, no mutazione store/state. Verifiche proposte e questioni aperte nel documento.
 
 ## Contratto da definire
 - Runtime installato: layout, path di ricerca e relativa precedenza, environment e state, risoluzione/compatibilità delle versioni, ciclo di vita e responsabilità di pkg/context/mk/launcher.

@@ -100,3 +100,6 @@ source:
 ### EV-0019 — 2026-12-09T14:29:33.046+01:00 — Approvazione contratto state-map v3
 - Fonte: checkpoint 20, approvazione integrale P13 e convenzione slash finale del checkpoint 19. [Baseline v013](baseline-v013.md), A29; [P14](state-map-contract-p14.md).
 - TSV flag r/s, fallback unico oggetto presente, precedenza intero albero, path testuali esclusi NUL/TAB/CR/LF, slash finale per directory mancante, errore se file assente da entrambe le parti. Nessuna modifica prodotto o test; fase specification invariata.
+
+### EV-0020 — 2026-12-09T14:58:38.473+01:00 — Proposta context
+- Fonte: checkpoint 21, continuazione autorizzata della progettazione context. [P15](context-selection-environment-p15.md): selezioni pkg/provider a istanze via symlink, default context ordinario, bin/lib/env come proiezioni preparate, stack nativo. Verifica statica facility java/nodejs e distinzione env di prodotto. Proposta non approvata; baseline v013 invariata. Nessun codice prodotto o test; fase specification invariata.

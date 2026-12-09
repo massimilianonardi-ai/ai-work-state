@@ -10,16 +10,16 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 20
-    relation: "approved state-map v3 contract at checkpoint 20"
+    source_checkpoint: 21
+    relation: "context layout and environment proposal at checkpoint 21"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T14:29:33.046+01:00 / checkpoint 20"
+  revision: "2026-12-09T14:58:38.473+01:00 / checkpoint 21"
 ---
 
 # Handoff — m-os — architettura runtime e ambiente di sviluppo
 
-Task task:m-os-runtime-development; phase specification; checkpoint 20; ultimo evento EV-0019. Baseline attiva [v013](baseline-v013.md), [specifica](task-specification.md), [stato](task-state.md), [log](task-log.md). Nessun piano attivo.
+Task task:m-os-runtime-development; phase specification; checkpoint 21; ultimo evento EV-0020. Baseline attiva [v013](baseline-v013.md), [specifica](task-specification.md), [stato](task-state.md), [log](task-log.md). Nessun piano attivo.
 
 ## Ultimo risultato
 Correzioni esplicite A11–A17: [P02](context-state-proposal-p02.md). Stack nativo scelto dall'utente o context indipendente; nessun resolver/coerenza automatica o generazioni atomiche. State per nome preferito per ora, layout rifiutato, gestione istanze/copie; symlink per default mutabili root; priorità env/CLI; cache fisica con hardlink payload immutabile e state proprio, sviluppo sorgente/build; osarch env senza symlink. P01 storico non prescrittivo. Nessuna modifica o test prodotto.
@@ -59,6 +59,9 @@ lntree consegnato, CLI definitiva -h/-r/-a obbligatorie ed esclusive; -s elimina
 
 ## Contratto state-map approvato
 [P14](state-map-contract-p14.md): A29 consolida P13 e slash finale. TSV, r/s, unico oggetto disponibile, intero albero senza merge, path testuali esclusi NUL/TAB/CR/LF, destinazione con slash per creazione directory se entrambi assenti; altrimenti errore. Nessuna scelta di principio residua sul mapping; dettagli minori parsing e mappe incompatibili da precisare. Nessuna modifica prodotto autorizzata.
+
+## Context proposto
+[P15](context-selection-environment-p15.md): pkgc/<nome>/{pkg,provider,bin,lib,env}, selezione istanze/provider via symlink, proiezioni preparate, default ordinario, env context vs applicativo, stack nativo e context indipendente da base nota. Nomi/path, bootstrap ripetuto, costruzione istanze, integrazione lingue e CLI ancora da definire. Proposta non approvata; baseline v013 invariata. Nessuna modifica prodotto.
 
 ## Next
 Definire responsabilità e layout minimali dei tre scenari package normale/cache privata/sviluppo, contratto pkg_integrate, state/context/osarch, mk coerente. Non introdurre nuovi path root o protezioni speculative. Considerare i limiti intrinseci degli hardlink senza sistemi aggiuntivi. Layout state e API non approvati, nessuna implementazione autorizzata.

@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 20
-    relation: "approved state-map v3 contract at checkpoint 20"
+    source_checkpoint: 21
+    relation: "context layout and environment proposal at checkpoint 21"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T14:29:33.046+01:00 / checkpoint 20"
+  revision: "2026-12-09T14:58:38.473+01:00 / checkpoint 21"
 parent: null
 depends_on: []
 active_plan: null
@@ -85,7 +85,7 @@ Fase specification; fotografia statica iniziale completata; vincoli A01–A17 ap
 ## Relazioni
 Root indipendente; nessuna dipendenza formale imposta. Coordinare con [m-os-context-js-libs](../m-os-context-js-libs/task-state.md), [rsudo-deploy](../rsudo-deploy/task-state.md), [m-os-shell-libs](../m-os-shell-libs/task-state.md) e [textedit-app-service](../textedit-app-service/task-state.md). I primi due forniscono rispettivamente evidenze JS e caso shell. Nessuna modifica alle loro decisioni o stato; eventuale dipendenza formale da valutare dopo analisi.
 
-Baseline attiva [v013](baseline-v013.md), [v012](baseline-v012.md) storica, [v011](baseline-v011.md) storica, [v010](baseline-v010.md) storica, [v009](baseline-v009.md) storica, [v008](baseline-v008.md) storica, [v007](baseline-v007.md) storica, [v006](baseline-v006.md) storica, [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0019. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
+Baseline attiva [v013](baseline-v013.md), [v012](baseline-v012.md) storica, [v011](baseline-v011.md) storica, [v010](baseline-v010.md) storica, [v009](baseline-v009.md) storica, [v008](baseline-v008.md) storica, [v007](baseline-v007.md) storica, [v006](baseline-v006.md) storica, [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0020. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
 
 [Proposta P04 — primitive filesystem](filesystem-primitives-p04.md): chiarimento operatore su due primitive generiche low-level, symlink lista e hardlink ricorsivo; nomi e dettagli ancora aperti. 
 
@@ -165,3 +165,5 @@ Checkpoint 19: l'operatore rivede A27 per la precedenza dello state. state-map �
 Checkpoint 20: l'operatore approva integralmente P13 e la proposta sullo slash finale del checkpoint 19. Il file state-map è TSV, tre campi non vuoti per riga (flag, sorgente relativa a root/, destinazione relativa a state/), separati da due TAB letterali, terminatore LF, senza quoting, escaping o valutazione shell. Flag r: prevale root/payload; s: prevale state/catalogo. Se un solo oggetto esiste, utilizzare quello; se entrambi esistono, scegliere integralmente l'oggetto prevalente, anche per directory, senza merge. Se nessuno esiste, lo slash finale nella destinazione dichiara directory da creare; senza slash e in assenza di entrambi gli oggetti, errore, non creare un file vuoto arbitrariamente. Le sette aree obbligatorie sono sempre directory. Path testuali con spazi, accenti, punteggiatura e backslash letterali ammessi; esclusi NUL/TAB/CR/LF. Path relativi confinati alle rispettive root; nessuna uscita tramite .. o altri meccanismi. Lettura mediante shell POSIX.1-2017, IFS= read -r e separazione esplicita dei campi, nessuna dipendenza da parser esterno. Materializzazione completa durante installazione, sostituzione del sorgente con symlink relativo, nessuna interpretazione a runtime. A29 risolve le alternative di precedenza, serializzazione e target mancanti di A28/P13. La convenzione slash finale è sul target, non sul nome del symlink da creare. Dettagli minori di parsing (commenti/righe vuote, normalizzazione), gestione delle mappe incompatibili e implementazione rimangono da definire; non sono necessarie ulteriori scelte di principio sul modello. Nessuna autorizzazione alla modifica dei prodotti; fase specification invariata.
 
 [P14](state-map-contract-p14.md): P13 integralmente approvata con slash finale directory; contratto state-map consolidato. Nessun codice prodotto.
+
+[P15 — Context, selezione, proiezione ed environment](context-selection-environment-p15.md): proposta di struttura pkg/provider/bin/lib/env, default come context ordinario, proiezioni symlink, env condiviso distinto da env applicativo, stack nativo o base indipendente. Baseline v013 invariata; proposta in attesa di approvazione, nessun codice prodotto.
