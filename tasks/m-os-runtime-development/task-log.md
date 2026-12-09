@@ -80,3 +80,7 @@ source:
 ### EV-0014 — 2026-12-09T13:44:37.339+01:00 — Livelli package e schema v3
 - Fonte: checkpoint 15. Operatore approva pkg/store, pkgv/instance, pkgc/context (ultimi due nomi provvisori); ogni evoluzione schema in v3, link/lib/js e so, state-map invariato, proiezione state/ invece di var/.
 - [Baseline v008](baseline-v008.md), A22–A24; [P09](package-levels-schema-v3-p09.md). Layout, compatibilità, migrazione e integrazione da definire. Nessun codice prodotto o test; fase specification invariata.
+
+### EV-0015 — 2026-12-09T13:57:57.936+01:00 — Materializzazione completa dello state
+- Fonte: checkpoint 16. Operatore definisce state/ iniziale di default nello store e nelle istanze, tutte le sette aree sempre presenti, materializzazione integrale dei percorsi mappati anche non lineari.
+- [Baseline v009](baseline-v009.md), A25; [P10](state-materialization-p10.md). Distinzione dati iniziali e state esistente, niente hardlink mutabili. Formato mapping v3 e ruolo default/ aperti. Nessuna modifica prodotto o test; fase specification invariata.

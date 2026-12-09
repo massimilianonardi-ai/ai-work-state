@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 15
-    relation: "three package levels and v3 schema decisions at checkpoint 15"
+    source_checkpoint: 16
+    relation: "complete initial state materialization at checkpoint 16"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T13:44:37.339+01:00 / checkpoint 15"
+  revision: "2026-12-09T13:57:57.936+01:00 / checkpoint 16"
 ---
 
 # Specifica — m-os — architettura runtime e ambiente di sviluppo
@@ -98,6 +98,10 @@ Checkpoint 11: l'operatore modifica A19 limitatamente alle opzioni CLI. Un solo 
 - A24: v3 mantiene state-map/ come dichiarazione nel catalogo; la proiezione materializzata dello state è denominata state/ anziché var/. I link relativi da root verso state devono essere predisposti coerentemente con la profondità del path. I nomi e le strutture dello state globale e dei riferimenti di default rimangono aperti.
 
 Decisioni esplicite dell'operatore al checkpoint 15, consolidate come vincoli di progetto. Nessuna approvazione di dettagli ulteriori o autorizzazione alla modifica di m-os/pkg-catalog. Compatibilità, migrazione e contratti di integrazione/selezione da progettare.
+
+## Decisione A25 — materializzazione completa dello state
+
+Checkpoint 16: l'operatore stabilisce che state/ nello store e nelle nuove istanze contenga inizialmente lo state di default e, in ogni caso, tutte le sette sottodirectory delle aree (conf, data, home, cache, log, run, tmp), anche vuote. La mappatura dello state deve essere materializzata integralmente: può comprendere file e directory distinti, percorsi annidati e destinazioni che non coincidono con il percorso originale nella root. I symlink relativi della root devono avere destinazioni predisposte coerentemente con la mappatura. Non rinviare la preparazione al primo avvio. Per nuove istanze i dati mutabili sono copie indipendenti o appartenenti allo state esplicitamente selezionato, mai hardlink al default dello store. Il requisito iniziale non implica azzerare uno state già esistente o selezionato. Struttura esatta del descrittore v3, gestione dei contenuti iniziali mancanti e ruolo di default/ rispetto a state/ da definire; non inventare file di configurazione vuoti o cambiare il tipo degli oggetti implicitamente. Nessuna autorizzazione alla modifica dei prodotti.
 
 ## Contratto da definire
 - Runtime installato: layout, path di ricerca e relativa precedenza, environment e state, risoluzione/compatibilità delle versioni, ciclo di vita e responsabilità di pkg/context/mk/launcher.
