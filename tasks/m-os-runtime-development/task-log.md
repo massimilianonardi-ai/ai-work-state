@@ -31,3 +31,8 @@ source:
 - Evidenze statiche: m-os 7a0c9de351bb9f1bb72850445c62890608db736a, m-mk 9475f8a1785772532becd4f877f243c26ab1a2a6; letti entrypoint m, context, state-path, pkg install/integration/provider/launcher, mk engine/manual; [fotografia](runtime-as-is-2026-12-09.md).
 - Risultato: separazione install/materializzazione/default/contesto/exec; source resolution assente in context e launcher vincolato a pkg; precedenza PATH dipende da bootstrap vs context; stateful var legato a current; JS proposal non implementata; mk delega già context e supporta dipendenze di progetto.
 - Limiti: nessun test runtime o osservazione host, catalogo effettivo non inventariato; niente modifiche product. Nessuna decisione architetturale nuova approvata. Phase specification invariata.
+
+### EV-0003 — 2026-12-09T10:53:44+01:00 — Vincoli architetturali espliciti
+- Fonte: checkpoint 3, decisioni dell'operatore.
+- Decisioni A01–A10: root minima m/sys/src/pkg, nessuna ulteriore directory o symlink implicita, v2 con js/so, tre sole variabili piattaforma, sette aree state, catalogo e processo install mantenuti, integrazione pkg da definire, context/state/osarch riprogettati da zero, ruolo mk prima e implementazione rivista alla fine.
+- Effetto: nuova baseline v002; v001 e fotografia as-is immutate. R01 precisato. Layout interno, state location, esportazione/risoluzione, launcher, compatibilità/migrazione restano aperti. Nessuna modifica a task correlati o prodotti; nessun test. Fase specification invariata.

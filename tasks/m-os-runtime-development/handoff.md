@@ -10,19 +10,19 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 2
-    relation: "explicit task creation and initial requirements"
+    source_checkpoint: 3
+    relation: "explicit architecture constraints at checkpoint 3"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T10:25:25+01:00 / checkpoint 2"
+  revision: "2026-12-09T10:53:44+01:00 / checkpoint 3"
 ---
 
 # Handoff — m-os — architettura runtime e ambiente di sviluppo
 
-Task task:m-os-runtime-development; phase specification; checkpoint 2; ultima registrazione EV-0002. Leggere [task-state](task-state.md), [log](task-log.md), [baseline v001](baseline-v001.md) e [specification](task-specification.md). Nessun piano attivo, nessuna implementazione autorizzata o eseguita.
+Task task:m-os-runtime-development; phase specification; checkpoint 3; ultimo evento EV-0003. Baseline attiva [v002](baseline-v002.md), [specifica](task-specification.md), [stato](task-state.md), [log](task-log.md). Nessun piano attivo.
 
 ## Ultimo risultato
-[Fotografia runtime as-is](runtime-as-is-2026-12-09.md), analisi statica alle revisioni m-os 7a0c9de351bb9f1bb72850445c62890608db736a, m-mk 9475f8a1785772532becd4f877f243c26ab1a2a6. Nessuna esecuzione o test host. Rischi rilevati: precedenze PATH dipendenti dal bootstrap, context/launcher vincolati allo store installato, state var legato a system/current, mancanza di contratti generali JS/C/C++ e separazione build/runtime da definire.
+Vincoli A01–A10 approvati dall'operatore. Fotografia [as-is](runtime-as-is-2026-12-09.md) conservata come riferimento, non prescrizione. Riprogettare context/state/osarch da zero; non mantenere implicitamente layout e variabili legacy. Nessuna implementazione o test eseguito.
 
 ## Next
-Definire il contratto runtime comune, i livelli di precedenza e responsabilità, e confrontare alternative per sorgenti/build e state isolato. Conservare pkg e decisioni JS verificate, non creare pseudo-package manuali. Proporre prova verticale m-rsudo e sintesi architetturale prima di qualunque modifica. Nessuna nuova approvazione architetturale o implementazione autorizzata; fase specification invariata.
+Proporre separazione sintetica di responsabilità e confini m, pkg, runtime/context/state/osarch, mk, valutare launcher senza presupporlo. Poi definire contratto runtime e integrazione pkg; non aggiungere directory o symlink root senza esplicita decisione. Specifica e architettura ancora da affinare e approvare prima di codice. Riconciliare evidenze dei task correlati senza modificarli implicitamente.
