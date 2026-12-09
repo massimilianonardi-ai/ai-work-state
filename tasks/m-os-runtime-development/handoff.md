@@ -10,16 +10,19 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 1
+    source_checkpoint: 2
     relation: "explicit task creation and initial requirements"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T10:06:00+01:00 / checkpoint 1"
+  revision: "2026-12-09T10:25:25+01:00 / checkpoint 2"
 ---
 
 # Handoff — m-os — architettura runtime e ambiente di sviluppo
 
-Task task:m-os-runtime-development; phase specification; checkpoint 1; ultima registrazione EV-0001. Leggere [task-state](task-state.md), [log](task-log.md), [baseline v001](baseline-v001.md) e [specification](task-specification.md). Nessun piano attivo, nessuna implementazione autorizzata o eseguita.
+Task task:m-os-runtime-development; phase specification; checkpoint 2; ultima registrazione EV-0002. Leggere [task-state](task-state.md), [log](task-log.md), [baseline v001](baseline-v001.md) e [specification](task-specification.md). Nessun piano attivo, nessuna implementazione autorizzata o eseguita.
+
+## Ultimo risultato
+[Fotografia runtime as-is](runtime-as-is-2026-12-09.md), analisi statica alle revisioni m-os 7a0c9de351bb9f1bb72850445c62890608db736a, m-mk 9475f8a1785772532becd4f877f243c26ab1a2a6. Nessuna esecuzione o test host. Rischi rilevati: precedenze PATH dipendenti dal bootstrap, context/launcher vincolati allo store installato, state var legato a system/current, mancanza di contratti generali JS/C/C++ e separazione build/runtime da definire.
 
 ## Next
-Esaminare il repository m-os reale: pkg install/materializzazione, context, state, mk, launcher, variabili e path effettivi. Produrre inventario sintetico del runtime installato, distinguendo responsabilità e invarianti, confrontarlo con gli usi dev e con le decisioni JS esistenti; definire un contratto runtime unico e valutare adattamenti. Non creare pseudo-pacchetti manuali. Usare m-rsudo come caso shell di verifica proposto. Presentare la proposta e le decisioni materiali prima di implementare. Nessun blocco di accesso noto per la registrazione; accesso e versione del codice da verificare all'avvio dell'analisi.
+Definire il contratto runtime comune, i livelli di precedenza e responsabilità, e confrontare alternative per sorgenti/build e state isolato. Conservare pkg e decisioni JS verificate, non creare pseudo-package manuali. Proporre prova verticale m-rsudo e sintesi architetturale prima di qualunque modifica. Nessuna nuova approvazione architetturale o implementazione autorizzata; fase specification invariata.

@@ -1,0 +1,8 @@
+chat_id: 2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380
+branch_id: 0
+message_id: 2
+timestamp: "2026-12-09T10:25:25+01:00"
+event: runtime_inventory_recorded
+task: "task:m-os-runtime-development"
+phase: specification
+summary: "Static source inventory of m-os and m-mk, no product changes or runtime tests."
