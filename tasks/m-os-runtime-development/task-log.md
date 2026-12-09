@@ -41,3 +41,7 @@ source:
 - Fonte: checkpoint 4; indicazioni operatore su bin/env stack, state corrente per pkg e istanze native, symlink/hardlink/copy.
 - [Proposta P01](context-state-proposal-p01.md): separare context e state; vista fisica e composizione per package, evitare residui di export; state nativo o link, real tree con hardlink immutabili/copy se necessario; switch globale solo a riposo; mk delega al runtime.
 - Stato: proposta non approvata, baseline v002 invariata; nessun test o modifica ai prodotti o task correlati. Fase specification.
+
+### EV-0005 — 2026-12-09T11:57:46+01:00 — Correzioni operatore a P01
+- Fonte: checkpoint 5. Rifiutati resolver/coerenza automatica delle sovrapposizioni, generazioni atomiche, layout state precedente. Context secondo semantica nativa e responsabilità utente; preferenza state per nome e gestione copie/istanze; symlink di protezione root anche con env/CLI; cache fisica hardlink payload e state effimero separato, possibile riuso per sviluppo; osarch da env, nessun symlink; sei principi confermati.
+- [Baseline v003](baseline-v003.md), [P02](context-state-proposal-p02.md). V002/P01 preservate. Dettagli non decisi. Nessun codice, test o modifica ai task collegati; phase specification invariata.

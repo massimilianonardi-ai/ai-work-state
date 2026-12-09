@@ -1,0 +1,9 @@
+chat_id: 2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380
+branch_id: 0
+message_id: 5
+timestamp: "2026-12-09T11:57:46+01:00"
+event: baseline_revised
+task: "task:m-os-runtime-development"
+phase: specification
+baseline: baseline-v003.md
+summary: "Operator corrected P01, approved simplification constraints A11-A17; state layout remains open."

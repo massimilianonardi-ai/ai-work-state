@@ -10,19 +10,19 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 4
-    relation: "context/state design discussion at checkpoint 4"
+    source_checkpoint: 5
+    relation: "operator corrections and runtime principles at checkpoint 5"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T11:24:53+01:00 / checkpoint 4"
+  revision: "2026-12-09T11:57:46+01:00 / checkpoint 5"
 ---
 
 # Handoff — m-os — architettura runtime e ambiente di sviluppo
 
-Task task:m-os-runtime-development; phase specification; checkpoint 4; ultimo evento EV-0004. Baseline attiva [v002](baseline-v002.md), [specifica](task-specification.md), [stato](task-state.md), [log](task-log.md). Nessun piano attivo.
+Task task:m-os-runtime-development; phase specification; checkpoint 5; ultimo evento EV-0005. Baseline attiva [v003](baseline-v003.md), [specifica](task-specification.md), [stato](task-state.md), [log](task-log.md). Nessun piano attivo.
 
 ## Ultimo risultato
-[Proposta context/state P01](context-state-proposal-p01.md): bin/lib/env stack, coerenza override per package, default e state per package indipendenti, native env/CLI, symlink, hardlink solo immutabili, copy/reflink per isolamento; limite concorrenza path fissi. Indicazioni operatore registrate, proposta non approvata, layout e API aperti. [Fotografia as-is](runtime-as-is-2026-12-09.md) riferimento storico.
+Correzioni esplicite A11–A17: [P02](context-state-proposal-p02.md). Stack nativo scelto dall'utente o context indipendente; nessun resolver/coerenza automatica o generazioni atomiche. State per nome preferito per ora, layout rifiutato, gestione istanze/copie; symlink per default mutabili root; priorità env/CLI; cache fisica con hardlink payload immutabile e state proprio, sviluppo sorgente/build; osarch env senza symlink. P01 storico non prescrittivo. Nessuna modifica o test prodotto.
 
 ## Next
-Discutere e validare la direzione; definire ownership m/pkg/context/state/osarch/mk e contratti minimi, scelta layout e precedenze, gestione state. Nessuna nuova root directory decisa. Nessuna implementazione autorizzata o eseguita.
+Definire responsabilità e layout minimali dei tre scenari package normale/cache privata/sviluppo, contratto pkg_integrate, state/context/osarch, mk coerente. Non introdurre nuovi path root o protezioni speculative. Considerare i limiti intrinseci degli hardlink senza sistemi aggiuntivi. Layout state e API non approvati, nessuna implementazione autorizzata.

@@ -1,0 +1,80 @@
+---
+id: "task:m-os-runtime-development"
+status: refining
+scope: "m-os / runtime and source development integration"
+subject: "m-os — architettura runtime e ambiente di sviluppo"
+workflow_refs:
+  - behavior/task-records.md
+  - workflows/system-design.md
+  - behavior/specification.md
+state_refs:
+  - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
+    branch_id: 0
+    source_checkpoint: 5
+    relation: "operator corrections and runtime principles at checkpoint 5"
+source:
+  authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
+  revision: "2026-12-09T11:57:46+01:00 / checkpoint 5"
+parent: null
+depends_on: []
+active_plan: null
+phase: specification
+---
+
+# Baseline v003 — vincoli fondamentali e semplificazione runtime
+
+Supersedes [v002](baseline-v002.md), conservata immutabile con [v001](baseline-v001.md). Fonte: decisioni esplicite checkpoint 3 e correzioni checkpoint 5. Non costituisce approvazione dell'intera architettura.
+
+## Requisiti originari (R01 precisato da A08)
+- R01: preservare il risultato raggiunto da pkg e pkg install; pacchetti materializzati e gestiti da pkg, non pseudo-pacchetti manuali.
+- R02: definire prima un contratto di runtime comune: ricerca comandi/librerie/risorse, variabili di environment, variabili e percorsi di state, selezione e risoluzione delle dipendenze.
+- R03: repository Git indipendenti sotto src/<repo-in-sviluppo>, senza release o installazione artificiale per test.
+- R04: esecuzione direttamente dai sorgenti quando applicabile, dipendenze installate via pkg, modifiche immediatamente utilizzabili (per compilati dopo build locale).
+- R05: build, compilazione, test e run integrati nel sistema corrente, senza modificarne l'installazione e lo stato condiviso/persistente.
+- R06: passaggio semplice e reversibile tra sviluppo e installato.
+- R07: supportare almeno shell, JavaScript, Java, C/C++.
+
+## Vincoli architetturali approvati al checkpoint 3
+
+| ID | Vincolo |
+| --- | --- |
+| A01 | m è il bootstrap. |
+| A02 | sys/ contiene esclusivamente gli elementi strettamente indispensabili a m-os (comandi e librerie essenziali, tra cui pkg). |
+| A03 | src/ contiene repository Git indipendenti; pkg/ contiene solo i pacchetti materializzati da pkg a partire da pkg-catalog. |
+| A04 | Nessun'altra directory o symlink nella root è assunto: ogni aggiunta richiede una decisione esplicita. Struttura interna sys/ non decisa. |
+| A05 | Schema standard pkg v2, da estendere con librerie js (JavaScript) e so (shared objects nativi). |
+| A06 | Le sole variabili di piattaforma sono m_OSARCH_OS, m_OSARCH_ARCH, m_OSARCH; nessuna altra. |
+| A07 | Le sole aree di state sono conf, data, home, cache, log, run, tmp. |
+| A08 | Mantenere l'impostazione attuale di pkg-catalog e il processo generale di pkg install; definire per bene pkg_integrate e tutte le responsabilità di integrazione di pkg. |
+| A09 | Riprogettare completamente da zero context, state e osarch. Le loro strutture, variabili (eccetto A06), interfacce e assunzioni attuali non costituiscono vincoli. |
+| A10 | Definire prima ruolo e responsabilità di mk coerenti con il resto; rivederne l'implementazione alla fine. |
+
+A01–A10 sono decisioni esplicite dell'operatore. R01 della baseline iniziale si intende come conservazione del risultato del package manager e del processo install, non del contratto attuale di integrazione. R02–R07 rimangono invariati. La fotografia as-is resta evidenza storica, non architettura prescrittiva. Nessun altro task o decisione JS precedente viene modificato automaticamente; riesaminare compatibilità prima di riutilizzare i relativi meccanismi.
+
+## Interpretazioni e punti aperti originari (le correzioni A11–A17 prevalgono)
+- Root minima rappresentata da m, sys/, src/, pkg/; sys/ è interpretata come directory di primo livello. Non si presume state/, bin/, lib/, res/ né symlink globali nella root. La collocazione dello state è aperta, non esclusa in via definitiva.
+- link/lib/js e link/lib/so sono l'estensione naturale proposta dello schema v2, con contratto di export/risoluzione da definire. Non decidere ora header, static libraries, risorse o nuove proiezioni. V1 non è standard target; migrazione/compatibilità legacy da valutare separatamente.
+- m_CONTEXT_OSARCH non è una variabile di piattaforma ammessa nel nuovo modello. Cross-target, rilevamento, validazione e scelta piattaforma da progettare senza introdurre altre variabili di piattaforma.
+- Non assumere scope, profili, identità, istanze, selector current, envelope, variabili o layout state preesistenti. Ruolo/necessità launcher aperti. Conservare solo requisiti e responsabilità decisi.
+- Nessuna architettura completa né implementazione autorizzata.
+
+## Correzioni e vincoli approvati al checkpoint 5
+
+| ID | Vincolo |
+| --- | --- |
+| A11 | Context: stack di directory di ricerca e file env secondo la semantica nativa dei runtime. L'utente decide se sovrapporre context o crearne uno indipendente. La scelta e la compatibilità della combinazione sono responsabilità dell'utente e della conformità del prodotto. Nessuna risoluzione automatica delle collisioni, esclusione delle esportazioni residue, fusione coerente obbligatoria o resolver aggiuntivo. |
+| A12 | State: preferenza attuale per state associato al nome del package, condivisibile tra versioni; non escludere state per versione se opportuno. L'utente deve poter gestire, copiare, creare e selezionare più istanze. Il layout proposto in P01 è rifiutato, nessun nuovo layout approvato. |
+| A13 | In definizione e integrazione del pkg, i percorsi mutabili di default interni a root devono essere protetti/esternalizzati con symlink anche quando il prodotto supporta CLI/env, per avvio accidentale senza configurazione. Il launcher privilegia le possibilità native env/CLI/API, poi gli altri meccanismi quando necessari. |
+| A14 | Fallback per prodotti non configurabili o che bypassano symlink: replicare in cache la struttura di directory della root del pkg con hardlink ai file di payload immutabili, state mutabile esclusivamente in cache, senza modificare il pkg. Rimuovere cache rimuove quello state. Riutilizzare potenzialmente la tecnica per sviluppo: build/compilati in cache, sorgenti sh/js editabili direttamente in tempo reale. |
+| A15 | Nessuna generazione o pubblicazione atomica nella composizione/selezione dei context proposta. Evitare complessità preventiva non motivata; non estendere il vincolo ad altri usi già necessari di atomicità, estranei a questa scelta. |
+| A16 | osarch corrente da env caricato indirettamente dal bootstrap; nessun symlink per la selezione della piattaforma. Restano le sole tre variabili A06. |
+| A17 | Principi: environment first; zero copy quando possibile; state indipendente dalla selezione del software; risoluzione anticipata; eccezioni locali; stesso modello runtime per sviluppo e produzione. |
+
+A11–A17 precisano A01–A10 e R01–R07; le decisioni in conflitto con P01 prevalgono sulla proposta storica. La baseline v002 e P01 restano immutate per tracciabilità.
+
+## Limiti tecnici intrinseci (non nuovi sottosistemi)
+- Hardlink condivide inode e contenuti/metadata: non protegge da scritture in-place sul payload condiviso. I path mutabili identificati nella definizione, inclusi default di configurazione, vanno materializzati come file/directory reali indipendenti in cache, mai hardlink al pkg o link che porti allo state operativo. Eventuali altre symlink del payload vanno trattate secondo il loro significato, non dereferenziate in massa. Hardlink solo sullo stesso filesystem; se non possibile, copia. Non promettere sandbox per software non conforme.
+- Lo state esclusivo in cache è effimero per scelta; se l'utente vuole conservarlo, deve poterlo copiare/salvare esplicitamente in una posizione persistente. Nessuna struttura o politica di pulizia approvata. La cache non va eliminata implicitamente mentre contiene l'unica copia di dati che l'utente desidera mantenere.
+- Per sviluppo, preferire accesso diretto ai sorgenti quando il runtime lo consente. Hardlink a sorgenti permette visibilità in-place, ma editor che sostituiscono inode e aggiunte/eliminazioni non si riflettono automaticamente nella cache; per casi che richiedono albero fisico, aggiornare la vista prima di esecuzione/build quando necessario. Nessuna sincronizzazione continua automatica prescritta. Build output separati da sorgenti e pkg.
+- Il symlink di default esternalizza state, non impedisce all'eseguibile di scrivere altrove. Conformità a contratto del prodotto, non guardia generalizzata.
+- Le indicazioni su cache non impongono hardlink per tutti i prodotti, né aggiungono directory root senza decisione. Il ruolo e il contratto dettagliato di launcher, pkg_integrate, context/state/osarch e mk restano da definire.

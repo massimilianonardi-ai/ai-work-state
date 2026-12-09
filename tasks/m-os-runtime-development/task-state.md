@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 4
-    relation: "context/state design discussion at checkpoint 4"
+    source_checkpoint: 5
+    relation: "operator corrections and runtime principles at checkpoint 5"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T11:24:53+01:00 / checkpoint 4"
+  revision: "2026-12-09T11:57:46+01:00 / checkpoint 5"
 parent: null
 depends_on: []
 active_plan: null
@@ -58,10 +58,31 @@ A01–A10 sono decisioni esplicite dell'operatore. R01 della baseline iniziale s
 - Non assumere scope, profili, identità, istanze, selector current, envelope, variabili o layout state preesistenti. Ruolo/necessità launcher aperti. Conservare solo requisiti e responsabilità decisi.
 - Nessuna architettura completa né implementazione autorizzata.
 
+## Correzioni e vincoli approvati al checkpoint 5
+
+| ID | Vincolo |
+| --- | --- |
+| A11 | Context: stack di directory di ricerca e file env secondo la semantica nativa dei runtime. L'utente decide se sovrapporre context o crearne uno indipendente. La scelta e la compatibilità della combinazione sono responsabilità dell'utente e della conformità del prodotto. Nessuna risoluzione automatica delle collisioni, esclusione delle esportazioni residue, fusione coerente obbligatoria o resolver aggiuntivo. |
+| A12 | State: preferenza attuale per state associato al nome del package, condivisibile tra versioni; non escludere state per versione se opportuno. L'utente deve poter gestire, copiare, creare e selezionare più istanze. Il layout proposto in P01 è rifiutato, nessun nuovo layout approvato. |
+| A13 | In definizione e integrazione del pkg, i percorsi mutabili di default interni a root devono essere protetti/esternalizzati con symlink anche quando il prodotto supporta CLI/env, per avvio accidentale senza configurazione. Il launcher privilegia le possibilità native env/CLI/API, poi gli altri meccanismi quando necessari. |
+| A14 | Fallback per prodotti non configurabili o che bypassano symlink: replicare in cache la struttura di directory della root del pkg con hardlink ai file di payload immutabili, state mutabile esclusivamente in cache, senza modificare il pkg. Rimuovere cache rimuove quello state. Riutilizzare potenzialmente la tecnica per sviluppo: build/compilati in cache, sorgenti sh/js editabili direttamente in tempo reale. |
+| A15 | Nessuna generazione o pubblicazione atomica nella composizione/selezione dei context proposta. Evitare complessità preventiva non motivata; non estendere il vincolo ad altri usi già necessari di atomicità, estranei a questa scelta. |
+| A16 | osarch corrente da env caricato indirettamente dal bootstrap; nessun symlink per la selezione della piattaforma. Restano le sole tre variabili A06. |
+| A17 | Principi: environment first; zero copy quando possibile; state indipendente dalla selezione del software; risoluzione anticipata; eccezioni locali; stesso modello runtime per sviluppo e produzione. |
+
+A11–A17 precisano A01–A10 e R01–R07; le decisioni in conflitto con P01 prevalgono sulla proposta storica. La baseline v002 e P01 restano immutate per tracciabilità.
+
+## Limiti tecnici intrinseci (non nuovi sottosistemi)
+- Hardlink condivide inode e contenuti/metadata: non protegge da scritture in-place sul payload condiviso. I path mutabili identificati nella definizione, inclusi default di configurazione, vanno materializzati come file/directory reali indipendenti in cache, mai hardlink al pkg o link che porti allo state operativo. Eventuali altre symlink del payload vanno trattate secondo il loro significato, non dereferenziate in massa. Hardlink solo sullo stesso filesystem; se non possibile, copia. Non promettere sandbox per software non conforme.
+- Lo state esclusivo in cache è effimero per scelta; se l'utente vuole conservarlo, deve poterlo copiare/salvare esplicitamente in una posizione persistente. Nessuna struttura o politica di pulizia approvata. La cache non va eliminata implicitamente mentre contiene l'unica copia di dati che l'utente desidera mantenere.
+- Per sviluppo, preferire accesso diretto ai sorgenti quando il runtime lo consente. Hardlink a sorgenti permette visibilità in-place, ma editor che sostituiscono inode e aggiunte/eliminazioni non si riflettono automaticamente nella cache; per casi che richiedono albero fisico, aggiornare la vista prima di esecuzione/build quando necessario. Nessuna sincronizzazione continua automatica prescritta. Build output separati da sorgenti e pkg.
+- Il symlink di default esternalizza state, non impedisce all'eseguibile di scrivere altrove. Conformità a contratto del prodotto, non guardia generalizzata.
+- Le indicazioni su cache non impongono hardlink per tutti i prodotti, né aggiungono directory root senza decisione. Il ruolo e il contratto dettagliato di launcher, pkg_integrate, context/state/osarch e mk restano da definire.
+
 ## Stato e confini
-Fase specification; fotografia statica iniziale completata; vincoli A01–A10 approvati, architettura completa ancora aperta. Nessuna modifica ai prodotti o test eseguito. Nessuna implementazione autorizzata.
+Fase specification; fotografia statica iniziale completata; vincoli A01–A17 approvati (state per nome preferenza provvisoria), architettura completa ancora aperta. Nessuna modifica ai prodotti o test eseguito. Nessuna implementazione autorizzata.
 
 ## Relazioni
 Root indipendente; nessuna dipendenza formale imposta. Coordinare con [m-os-context-js-libs](../m-os-context-js-libs/task-state.md), [rsudo-deploy](../rsudo-deploy/task-state.md), [m-os-shell-libs](../m-os-shell-libs/task-state.md) e [textedit-app-service](../textedit-app-service/task-state.md). I primi due forniscono rispettivamente evidenze JS e caso shell. Nessuna modifica alle loro decisioni o stato; eventuale dipendenza formale da valutare dopo analisi.
 
-Baseline attiva [v002](baseline-v002.md), [v001](baseline-v001.md) storica; [specifica](task-specification.md); ultimo evento EV-0004. [Fotografia runtime as-is](runtime-as-is-2026-12-09.md) resta riferimento storico. Discussione checkpoint 4: [proposta context/state P01](context-state-proposal-p01.md), stack filesystem+env, state indipendente con default per package e concurrency product-specific; distinzione symlink/hardlink/copy. Proposta non approvata; baseline v002 invariata. Prossimo passo: validare direzione e definire responsabilità, contratti, precedenze e state senza assumere layout legacy.
+Baseline attiva [v003](baseline-v003.md), [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0005. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. Nessun codice o test.
