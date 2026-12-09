@@ -1,0 +1,9 @@
+event: manual_development_package_rejected
+branch_id: 0
+message_id: 16
+task: "task:rsudo-deploy"
+task_event: EV-0022
+status: refining
+manual_pkg_projection_rejected: true
+pkg_store_exclusively_pkg_managed: true
+cross_component_development_design_pending: true

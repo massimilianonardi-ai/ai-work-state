@@ -45,7 +45,7 @@ Product source revision 05d1b08791a3f85c47b619a2f1169edbe5953332; product docume
 ## Relationships and readiness
 
 Parent null; dependencies [] (no verified separate dependency tasks created); children index empty; active plan plans/plan-001.yaml is a proposed planning revision, not execution permission. Task status independent of any future children.
-Specification: [task-specification.md](task-specification.md). Baseline: [baseline-v001.md](baseline-v001.md) (first actual task baseline, recorded now). Latest event EV-0021. Documentation-only design authorized and published; no new implementation/live access authorized. Next: acquisition review and execution-scope approval.
+Specification: [task-specification.md](task-specification.md). Baseline: [baseline-v001.md](baseline-v001.md) (first actual task baseline, recorded now). Latest event EV-0022. Documentation-only design authorized and published; no new implementation/live access authorized. Next: acquisition review and execution-scope approval.
 
 ## STEP-02 progress — 2026-11-24, resumed checkpoint 0/2
 
@@ -98,3 +98,7 @@ Operator explicitly authorized restoring original APISIX legacy key extraction a
 ## STEP-02 APISIX live reads — checkpoint 0/14
 
 Operator acquisition retry after v0.1.5 release: APISIX key acquisition succeeded implicitly (GETs executed); certificates, services and routes GET all reported OK and produced JSON. Live read smoke test for these three APISIX collections passed; completeness, pagination and actual contents not yet independently verified. Keycloak realm GET still exit 1; LDAP and client GETs not reached. Need sanitized keycloak-realms.stderr to diagnose actual CLI/transport/authentication failure; do not change Keycloak code or issue new release before evidence. Keep APISIX unchanged. No real config writes or further source edits. STEP-02 remains refining, partial acquisition.
+
+## Development workflow constraint — checkpoint 0/16
+
+Operator rejected prior manual pseudo-package m-rsudo@dev layout: pkg/ must contain only pkg-managed packages, and any accepted development integration must be automated with clear pkg/context/mk ownership. Broader concern: development is not practically usable despite integration abstractions. Prior proposal withdrawn; do not clone sources inside pkg or fabricate concretes manually. Related task m-os-context-js-libs remains architecture/refining with JS implementation pending; do not silently broaden its scope. Recommend first real shell vertical slice using independent sibling source repos, installed dependencies and a supported source execution view outside pkg, or explicitly pkg-managed development registration if subsequently chosen; compare and verify before architecture approval. Desired acceptance: edit local rsudo module, rerun directly through mk/context, switch to installed stable version, no release/catalog change, no source loss on uninstall. This is a proposal, not approved implementation or new task. APISIX live evidence and pending Keycloak diagnosis unchanged; no product modifications.
