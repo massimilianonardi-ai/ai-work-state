@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 17
-    relation: "uniform state directory and removal of default at checkpoint 17"
+    source_checkpoint: 18
+    relation: "state-map pairs and catalog state precedence at checkpoint 18"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T14:07:13.734+01:00 / checkpoint 17"
+  revision: "2026-12-09T14:20:05.660+01:00 / checkpoint 18"
 ---
 
 # Specifica — m-os — architettura runtime e ambiente di sviluppo
@@ -106,6 +106,10 @@ Checkpoint 16: l'operatore stabilisce che state/ nello store e nelle nuove istan
 ## Decisione A26 — state uniforme e rimozione di default/
 
 Checkpoint 17: l'operatore approva l'eliminazione di default/ nello schema v3 e introduce state/ anche nel pkg-catalog v3, per uniformare il modello. state-map/ resta la dichiarazione della mappatura, necessaria alla creazione dei symlink durante l'installazione, senza responsabilità di risoluzione a runtime. state/ nel catalogo contiene i contenuti iniziali dichiarati dal catalogo; state/ nello store contiene lo state di fabbrica completamente materializzato e costituisce il template; state/ nell'istanza contiene lo state operativo iniziale o quello selezionato. Nessuna directory default/ separata in v3. A25 resta valido: sette aree sempre presenti nella materializzazione, mapping completo, nessuna condivisione involontaria di dati mutabili. La mappa deve essere risolta in fase di installazione, non di avvio. Il formato preciso della mappa, la composizione fra contenuti originali dell'artefatto e contenuti state/ forniti dal catalogo (inclusa precedenza in caso di sovrapposizioni), la rappresentazione dei percorsi/dir vuote nel catalogo Git e l'eventuale conservazione diagnostica del descrittore non sono ancora decisi. Nessuna modifica agli schemi v1/v2 o ai prodotti autorizzata.
+
+## Decisione A27 — state-map a coppie e state iniziale autorevole
+
+Checkpoint 18. L'operatore definisce state-map come elenco di coppie (sorgente, destinazione). La sorgente è un percorso relativo a root/ del pkg, la destinazione un percorso relativo a state/ del pkg (il secondo riferimento a "sorgente" nel messaggio è interpretato come destinazione, coerentemente con la coppia e gli esempi precedenti). Durante installazione/materializzazione, il path sorgente nel payload viene rimosso e sostituito dal symlink relativo verso la destinazione materializzata in state/. Il contenuto state/ dichiarato nel catalogo v3 è la fonte autorevole del default state; nessun recupero, estrazione, fusione, confronto o fallback implicito dai contenuti dello state presenti nel payload. La responsabilità di predisporre default equivalenti all'originale oppure volutamente diversi, funzionanti e coerenti con gli altri pkg (es. hotkey omogenee), è del preparatore del pkg. A25–A26 restano validi: tutte e sette le aree e tutte le destinazioni necessarie predisposte in installazione, nessun default/ in v3, dati mutabili indipendenti nelle istanze salvo condivisione di state esplicitamente selezionato. Il formato di serializzazione delle coppie, la rappresentazione di directory vuote nel catalogo Git e il comportamento per una mappa incompleta/malformata sono dettagli ancora da definire; non inventare file di configurazione mancanti. Nessuna autorizzazione alla modifica di m-os o pkg-catalog.
 
 ## Contratto da definire
 - Runtime installato: layout, path di ricerca e relativa precedenza, environment e state, risoluzione/compatibilità delle versioni, ciclo di vita e responsabilità di pkg/context/mk/launcher.

@@ -88,3 +88,7 @@ source:
 ### EV-0016 — 2026-12-09T14:07:13.734+01:00 — State uniforme dal catalogo alle istanze
 - Fonte: checkpoint 17. Operatore approva rimozione default/, state/ anche in pkg-catalog v3, state-map/ per generare i symlink durante installazione.
 - [Baseline v010](baseline-v010.md), A26; [P11](uniform-state-p11.md). Formato mapping, composizione dei default dell'archivio e del catalogo, directory vuote e metadati diagnostici da definire. Nessun codice prodotto o test; fase specification invariata.
+
+### EV-0017 — 2026-12-09T14:20:05.660+01:00 — State-map a coppie e precedenza del catalogo
+- Fonte: checkpoint 18. Operatore definisce coppie root-relative/state-relative, rimozione oggetto sorgente e sostituzione con symlink; default state del catalogo autorevole, preparatore responsabile dei contenuti equivalenti o personalizzati.
+- [Baseline v011](baseline-v011.md), A27; [P12](state-map-catalog-precedence-p12.md). Nessun recupero/merge del payload. Modello logico definito; formato fisico e target mancanti ancora aperti. Nessun codice prodotto o test; fase specification invariata.

@@ -1,0 +1,9 @@
+chat_id: 2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380
+branch_id: 0
+message_id: 18
+timestamp: "2026-12-09T14:20:05.660+01:00"
+event: baseline_revised
+task: "task:m-os-runtime-development"
+phase: specification
+baseline: baseline-v011.md
+summary: "Approved root-relative to state-relative mapping pairs, replacement of mapped payload paths by symlinks, and authoritative catalog state defaults."
