@@ -45,3 +45,7 @@ source:
 ### EV-0005 — 2026-12-09T11:57:46+01:00 — Correzioni operatore a P01
 - Fonte: checkpoint 5. Rifiutati resolver/coerenza automatica delle sovrapposizioni, generazioni atomiche, layout state precedente. Context secondo semantica nativa e responsabilità utente; preferenza state per nome e gestione copie/istanze; symlink di protezione root anche con env/CLI; cache fisica hardlink payload e state effimero separato, possibile riuso per sviluppo; osarch da env, nessun symlink; sei principi confermati.
 - [Baseline v003](baseline-v003.md), [P02](context-state-proposal-p02.md). V002/P01 preservate. Dettagli non decisi. Nessun codice, test o modifica ai task collegati; phase specification invariata.
+
+### EV-0006 — 2026-12-09T12:05:39+01:00 — Caso d'uso cache servizio e ownership
+- Fonte: checkpoint 6, nota esplicita per futura memoria. Prodotto misto: demone con utente dedicato in cache fisica hardlink e utente normale dalla pkg dir; proposta ownership root installata all'utente servizio nel caso standard.
+- [P03](service-cache-use-case-p03.md): registrato caso e valutazione ownership directory/file/state, limiti inode condivisi, ciclo di vita state servizio. Ownership standard ancora aperta; baseline v003 invariata. Nessun prodotto o task correlato modificato, nessun test.
