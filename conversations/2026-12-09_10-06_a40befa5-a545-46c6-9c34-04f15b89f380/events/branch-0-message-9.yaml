@@ -1,0 +1,9 @@
+chat_id: 2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380
+branch_id: 0
+message_id: 9
+timestamp: "2026-12-09T12:43:02+01:00"
+event: baseline_revised
+task: "task:m-os-runtime-development"
+phase: specification
+baseline: baseline-v005.md
+summary: "Single utility approved except name; conditional implementation blocked by documented existing lntree commands."

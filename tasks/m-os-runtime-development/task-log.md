@@ -57,3 +57,7 @@ source:
 ### EV-0008 — 2026-12-09T12:37:53+01:00 — Portabilità POSIX delle primitive
 - Fonte: checkpoint 8, richiesta esplicita POSIX e domanda uno/due comandi.
 - Vincolo A18 nella [baseline v004](baseline-v004.md): solo POSIX shell, tool e opzioni standard per le primitive filesystem. [P05](filesystem-primitives-p05.md): raccomandazione unico linkdir, due modalità esclusive, sottoinsieme 2017 proposto; scelte non approvate. V003 immutata; nessun codice/test, fase specification.
+
+### EV-0009 — 2026-12-09T12:43:02+01:00 — Approvazione utility unica, conflitto nome
+- Fonte: checkpoint 9. Operatore approva P05 salvo nome, propone lntree e autorizza implementazione m-os/main sys/bin condizionatamente all'assenza di conflitti.
+- [Baseline v005](baseline-v005.md) A19; [P06](filesystem-primitives-p06.md): conflitti documentati con prodotti esistenti. Nome alternativo m-lntree proposto, non approvato. Branch main e sys/bin verificati, nessuna modifica a m-os o test; implementazione condizionale sospesa. Phase specification del task principale invariata.

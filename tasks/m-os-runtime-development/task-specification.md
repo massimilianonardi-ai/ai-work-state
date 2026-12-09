@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 8
-    relation: "POSIX portability requirement and command discussion at checkpoint 8"
+    source_checkpoint: 9
+    relation: "filesystem command approval and conditional implementation at checkpoint 9"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T12:37:53+01:00 / checkpoint 8"
+  revision: "2026-12-09T12:43:02+01:00 / checkpoint 9"
 ---
 
 # Specifica — m-os — architettura runtime e ambiente di sviluppo
@@ -78,6 +78,10 @@ A11–A17 precisano A01–A10 e R01–R07; le decisioni in conflitto con P01 pre
 ## Vincolo A18 — portabilità POSIX delle primitive filesystem
 
 Richiesta esplicita operatore, checkpoint 8: i comandi low-level di creazione symlink lista e replica hardlink ricorsiva devono essere rigorosamente POSIX compliant e usare solo utility e opzioni garantite dallo standard POSIX. Non dipendere da GNU Coreutils, Bash o altri strumenti/estensioni non standard. A18 è approvato; la scelta tra uno o due comandi, nome, sintassi e precisa edizione POSIX di riferimento sono ancora aperti. Proposta conservativa: sottoinsieme POSIX.1-2017 anche sui sistemi conformi alle edizioni successive, senza dipendere da utility introdotte soltanto nell'edizione 2024.
+
+## Vincolo A19 — utility unica, interfaccia e destinazione
+
+Checkpoint 9: l'operatore approva P05 salvo il nome. Un solo comando con modalità esclusive `-s [-r]` (symlink assoluti per default, relativi con -r) e `-h` (hardlink ricorsivi), sintassi DEST SOURCE..., solo shell/tool/opzioni POSIX. Riferimento conservativo POSIX.1-2017. Utility generica e senza semantica pkg/context/cache. Nessun aggiornamento o cleanup implicito. Nome proposto dall'operatore: lntree, condizionato all'assenza di conflitti. Implementazione autorizzata direttamente sul branch main di m-os, path comandi di sistema, soltanto se il nome va bene. Il controllo ha trovato prodotti esistenti con nome lntree; pertanto condizione non soddisfatta e nessuna modifica al prodotto. Nome alternativo m-lntree proposto, non approvato. Dettagli tecnici restanti da implementare/verificare secondo P04/P05.
 
 ## Contratto da definire
 - Runtime installato: layout, path di ricerca e relativa precedenza, environment e state, risoluzione/compatibilità delle versioni, ciclo di vita e responsabilità di pkg/context/mk/launcher.

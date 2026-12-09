@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 8
-    relation: "POSIX portability requirement and command discussion at checkpoint 8"
+    source_checkpoint: 9
+    relation: "filesystem command approval and conditional implementation at checkpoint 9"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T12:37:53+01:00 / checkpoint 8"
+  revision: "2026-12-09T12:43:02+01:00 / checkpoint 9"
 parent: null
 depends_on: []
 active_plan: null
@@ -80,12 +80,12 @@ A11–A17 precisano A01–A10 e R01–R07; le decisioni in conflitto con P01 pre
 - Le indicazioni su cache non impongono hardlink per tutti i prodotti, né aggiungono directory root senza decisione. Il ruolo e il contratto dettagliato di launcher, pkg_integrate, context/state/osarch e mk restano da definire.
 
 ## Stato e confini
-Fase specification; fotografia statica iniziale completata; vincoli A01–A17 approvati (state per nome preferenza provvisoria), architettura completa ancora aperta. Nessuna modifica ai prodotti o test eseguito. Nessuna implementazione autorizzata.
+Fase specification; fotografia statica iniziale completata; vincoli A01–A17 approvati (state per nome preferenza provvisoria), architettura completa ancora aperta. Nessuna modifica ai prodotti o test eseguito. Nessuna implementazione generale autorizzata; implementazione utility condizionata alla scelta del nome.
 
 ## Relazioni
 Root indipendente; nessuna dipendenza formale imposta. Coordinare con [m-os-context-js-libs](../m-os-context-js-libs/task-state.md), [rsudo-deploy](../rsudo-deploy/task-state.md), [m-os-shell-libs](../m-os-shell-libs/task-state.md) e [textedit-app-service](../textedit-app-service/task-state.md). I primi due forniscono rispettivamente evidenze JS e caso shell. Nessuna modifica alle loro decisioni o stato; eventuale dipendenza formale da valutare dopo analisi.
 
-Baseline attiva [v004](baseline-v004.md), [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0008. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
+Baseline attiva [v005](baseline-v005.md), [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0009. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
 
 [Proposta P04 — primitive filesystem](filesystem-primitives-p04.md): chiarimento operatore su due primitive generiche low-level, symlink lista e hardlink ricorsivo; nomi e dettagli ancora aperti. 
 
@@ -93,4 +93,11 @@ Baseline attiva [v004](baseline-v004.md), [v003](baseline-v003.md) storica, [v00
 
 Richiesta esplicita operatore, checkpoint 8: i comandi low-level di creazione symlink lista e replica hardlink ricorsiva devono essere rigorosamente POSIX compliant e usare solo utility e opzioni garantite dallo standard POSIX. Non dipendere da GNU Coreutils, Bash o altri strumenti/estensioni non standard. A18 è approvato; la scelta tra uno o due comandi, nome, sintassi e precisa edizione POSIX di riferimento sono ancora aperti. Proposta conservativa: sottoinsieme POSIX.1-2017 anche sui sistemi conformi alle edizioni successive, senza dipendere da utility introdotte soltanto nell'edizione 2024.
 
-[Proposta P05](filesystem-primitives-p05.md): unico comando linkdir a due modalità, sottoinsieme POSIX.1-2017 proposto; interfaccia non approvata. Nessun test o implementazione.
+[Proposta P05](filesystem-primitives-p05.md): unico comando linkdir a due modalità, sottoinsieme POSIX.1-2017 proposto; interfaccia approvata salvo nome al checkpoint 9. Nessun test o implementazione.
+
+
+## Vincolo A19 — utility unica, interfaccia e destinazione
+
+Checkpoint 9: l'operatore approva P05 salvo il nome. Un solo comando con modalità esclusive `-s [-r]` (symlink assoluti per default, relativi con -r) e `-h` (hardlink ricorsivi), sintassi DEST SOURCE..., solo shell/tool/opzioni POSIX. Riferimento conservativo POSIX.1-2017. Utility generica e senza semantica pkg/context/cache. Nessun aggiornamento o cleanup implicito. Nome proposto dall'operatore: lntree, condizionato all'assenza di conflitti. Implementazione autorizzata direttamente sul branch main di m-os, path comandi di sistema, soltanto se il nome va bene. Il controllo ha trovato prodotti esistenti con nome lntree; pertanto condizione non soddisfatta e nessuna modifica al prodotto. Nome alternativo m-lntree proposto, non approvato. Dettagli tecnici restanti da implementare/verificare secondo P04/P05.
+
+[P06](filesystem-primitives-p06.md): conflitti nome lntree verificati; implementazione sospesa per condizione non soddisfatta.
