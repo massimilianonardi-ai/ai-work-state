@@ -69,3 +69,7 @@ source:
 ### EV-0011 — 2026-12-09T12:56:06+01:00 — Semplificazione CLI lntree
 - Fonte: checkpoint 11, richiesta esplicita -h/-r/-a esclusivi. [Baseline v007](baseline-v007.md), A21.
 - Commit m-os/main 93295d8626a9fd00fcc4776a73442c1a04165a14; aggiornati comando, manuale e test, verificati ref/blob/mode. Suite locale PASS sh/Dash/Bash POSIX/BusyBox sh, controllo target e opzioni. Nessuna CI/test host utente o altri componenti modificati. Fase specification del task principale invariata.
+
+### EV-0012 — 2026-12-09T13:11:47+01:00 — Replicazione pkg e state indipendenti
+- Fonte: checkpoint 13, approvazione semantica attuale lntree e osservazione operatore su symlink relativi verso var e backup state.
+- [P07](replicable-pkg-state-p07.md): registrato uso di lntree -h per istanze, separazione esplicita var/state, nessuna condivisione dati mutabili. Nessun nuovo layout approvato, baseline v007 invariata, nessun codice o nuovo test.

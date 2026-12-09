@@ -1,0 +1,8 @@
+chat_id: 2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380
+branch_id: 0
+message_id: 13
+timestamp: "2026-12-09T13:11:47+01:00"
+event: design_note_recorded
+task: "task:m-os-runtime-development"
+phase: specification
+summary: "Relative root-to-var links and hard-linked package replicas enable independent state instances and separate backup; no layout decision."
