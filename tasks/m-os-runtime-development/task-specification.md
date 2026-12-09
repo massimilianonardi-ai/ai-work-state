@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 5
-    relation: "operator corrections and runtime principles at checkpoint 5"
+    source_checkpoint: 8
+    relation: "POSIX portability requirement and command discussion at checkpoint 8"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T11:57:46+01:00 / checkpoint 5"
+  revision: "2026-12-09T12:37:53+01:00 / checkpoint 8"
 ---
 
 # Specifica — m-os — architettura runtime e ambiente di sviluppo
@@ -74,6 +74,10 @@ A11–A17 precisano A01–A10 e R01–R07; le decisioni in conflitto con P01 pre
 - Per sviluppo, preferire accesso diretto ai sorgenti quando il runtime lo consente. Hardlink a sorgenti permette visibilità in-place, ma editor che sostituiscono inode e aggiunte/eliminazioni non si riflettono automaticamente nella cache; per casi che richiedono albero fisico, aggiornare la vista prima di esecuzione/build quando necessario. Nessuna sincronizzazione continua automatica prescritta. Build output separati da sorgenti e pkg.
 - Il symlink di default esternalizza state, non impedisce all'eseguibile di scrivere altrove. Conformità a contratto del prodotto, non guardia generalizzata.
 - Le indicazioni su cache non impongono hardlink per tutti i prodotti, né aggiungono directory root senza decisione. Il ruolo e il contratto dettagliato di launcher, pkg_integrate, context/state/osarch e mk restano da definire.
+
+## Vincolo A18 — portabilità POSIX delle primitive filesystem
+
+Richiesta esplicita operatore, checkpoint 8: i comandi low-level di creazione symlink lista e replica hardlink ricorsiva devono essere rigorosamente POSIX compliant e usare solo utility e opzioni garantite dallo standard POSIX. Non dipendere da GNU Coreutils, Bash o altri strumenti/estensioni non standard. A18 è approvato; la scelta tra uno o due comandi, nome, sintassi e precisa edizione POSIX di riferimento sono ancora aperti. Proposta conservativa: sottoinsieme POSIX.1-2017 anche sui sistemi conformi alle edizioni successive, senza dipendere da utility introdotte soltanto nell'edizione 2024.
 
 ## Contratto da definire
 - Runtime installato: layout, path di ricerca e relativa precedenza, environment e state, risoluzione/compatibilità delle versioni, ciclo di vita e responsabilità di pkg/context/mk/launcher.

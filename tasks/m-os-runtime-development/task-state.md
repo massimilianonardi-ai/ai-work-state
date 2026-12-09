@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 7
-    relation: "filesystem primitives clarification at checkpoint 7"
+    source_checkpoint: 8
+    relation: "POSIX portability requirement and command discussion at checkpoint 8"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T12:31:55+01:00 / checkpoint 7"
+  revision: "2026-12-09T12:37:53+01:00 / checkpoint 8"
 parent: null
 depends_on: []
 active_plan: null
@@ -85,6 +85,12 @@ Fase specification; fotografia statica iniziale completata; vincoli A01–A17 ap
 ## Relazioni
 Root indipendente; nessuna dipendenza formale imposta. Coordinare con [m-os-context-js-libs](../m-os-context-js-libs/task-state.md), [rsudo-deploy](../rsudo-deploy/task-state.md), [m-os-shell-libs](../m-os-shell-libs/task-state.md) e [textedit-app-service](../textedit-app-service/task-state.md). I primi due forniscono rispettivamente evidenze JS e caso shell. Nessuna modifica alle loro decisioni o stato; eventuale dipendenza formale da valutare dopo analisi.
 
-Baseline attiva [v003](baseline-v003.md), [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0007. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
+Baseline attiva [v004](baseline-v004.md), [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0008. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
 
-[Proposta P04 — primitive filesystem](filesystem-primitives-p04.md): chiarimento operatore su due primitive generiche low-level, symlink lista e hardlink ricorsivo; nomi e dettagli ancora aperti. Baseline v003 invariata.
+[Proposta P04 — primitive filesystem](filesystem-primitives-p04.md): chiarimento operatore su due primitive generiche low-level, symlink lista e hardlink ricorsivo; nomi e dettagli ancora aperti. 
+
+## Vincolo A18 — portabilità POSIX delle primitive filesystem
+
+Richiesta esplicita operatore, checkpoint 8: i comandi low-level di creazione symlink lista e replica hardlink ricorsiva devono essere rigorosamente POSIX compliant e usare solo utility e opzioni garantite dallo standard POSIX. Non dipendere da GNU Coreutils, Bash o altri strumenti/estensioni non standard. A18 è approvato; la scelta tra uno o due comandi, nome, sintassi e precisa edizione POSIX di riferimento sono ancora aperti. Proposta conservativa: sottoinsieme POSIX.1-2017 anche sui sistemi conformi alle edizioni successive, senza dipendere da utility introdotte soltanto nell'edizione 2024.
+
+[Proposta P05](filesystem-primitives-p05.md): unico comando linkdir a due modalità, sottoinsieme POSIX.1-2017 proposto; interfaccia non approvata. Nessun test o implementazione.

@@ -53,3 +53,7 @@ source:
 ### EV-0007 — 2026-12-09T12:31:55+01:00 — Primitive filesystem
 - Fonte: chiarimento operatore, checkpoint 7. Non nuovi comandi di alto livello context/cache, ma primitive generiche di creazione directory con symlink assoluti/relativi e replica ricorsiva via hardlink.
 - [P04](filesystem-primitives-p04.md): contratto richiesto e dettagli proposti; uso da pkg/context/mk/launcher, indipendenza da dominio, niente registry o lifecycle implicito. Nomi e semantica dettagliata aperti. Baseline v003 invariata, nessun codice o test.
+
+### EV-0008 — 2026-12-09T12:37:53+01:00 — Portabilità POSIX delle primitive
+- Fonte: checkpoint 8, richiesta esplicita POSIX e domanda uno/due comandi.
+- Vincolo A18 nella [baseline v004](baseline-v004.md): solo POSIX shell, tool e opzioni standard per le primitive filesystem. [P05](filesystem-primitives-p05.md): raccomandazione unico linkdir, due modalità esclusive, sottoinsieme 2017 proposto; scelte non approvate. V003 immutata; nessun codice/test, fase specification.
