@@ -5,3 +5,4 @@ roots:
   - "task:m-os-context-js-libs"
   - "task:m-os-bootstrap"
   - "task:m-os-shell-libs"
+  - "task:m-os-runtime-development"
