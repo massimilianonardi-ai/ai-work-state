@@ -96,3 +96,7 @@ source:
 ### EV-0018 — 2026-12-09T14:26:40.192+01:00 — State-map a terne con precedenza
 - Fonte: checkpoint 19. Operatore modifica A27: precedenza configurabile per mapping, terne flag/sorgente/destinazione. [Baseline v012](baseline-v012.md), A28.
 - [P13](state-map-triples-format-p13.md): proposta flag r/s, precedenza intero oggetto con fallback se un solo oggetto esiste, TSV senza escape con path testuali esclusi NUL/TAB/CR/LF. Regole di target mancanti e formato ancora da approvare. Nessun codice prodotto o test; fase specification invariata.
+
+### EV-0019 — 2026-12-09T14:29:33.046+01:00 — Approvazione contratto state-map v3
+- Fonte: checkpoint 20, approvazione integrale P13 e convenzione slash finale del checkpoint 19. [Baseline v013](baseline-v013.md), A29; [P14](state-map-contract-p14.md).
+- TSV flag r/s, fallback unico oggetto presente, precedenza intero albero, path testuali esclusi NUL/TAB/CR/LF, slash finale per directory mancante, errore se file assente da entrambe le parti. Nessuna modifica prodotto o test; fase specification invariata.

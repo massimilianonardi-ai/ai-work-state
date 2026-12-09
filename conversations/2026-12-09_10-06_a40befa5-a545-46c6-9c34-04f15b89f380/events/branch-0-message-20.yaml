@@ -1,0 +1,9 @@
+chat_id: 2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380
+branch_id: 0
+message_id: 20
+timestamp: "2026-12-09T14:29:33.046+01:00"
+event: baseline_revised
+task: "task:m-os-runtime-development"
+phase: specification
+baseline: baseline-v013.md
+summary: "Operator approved state-map TSV, precedence and pathname rules, including trailing slash convention."
