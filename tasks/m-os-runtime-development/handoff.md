@@ -10,16 +10,16 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 13
-    relation: "replicable package state use case at checkpoint 13"
+    source_checkpoint: 14
+    relation: "package store and runtime replicas at checkpoint 14"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T13:11:47+01:00 / checkpoint 13"
+  revision: "2026-12-09T13:23:18.665+01:00 / checkpoint 14"
 ---
 
 # Handoff — m-os — architettura runtime e ambiente di sviluppo
 
-Task task:m-os-runtime-development; phase specification; checkpoint 13; ultimo evento EV-0012. Baseline attiva [v007](baseline-v007.md), [specifica](task-specification.md), [stato](task-state.md), [log](task-log.md). Nessun piano attivo.
+Task task:m-os-runtime-development; phase specification; checkpoint 14; ultimo evento EV-0013. Baseline attiva [v007](baseline-v007.md), [specifica](task-specification.md), [stato](task-state.md), [log](task-log.md). Nessun piano attivo.
 
 ## Ultimo risultato
 Correzioni esplicite A11–A17: [P02](context-state-proposal-p02.md). Stack nativo scelto dall'utente o context indipendente; nessun resolver/coerenza automatica o generazioni atomiche. State per nome preferito per ora, layout rifiutato, gestione istanze/copie; symlink per default mutabili root; priorità env/CLI; cache fisica con hardlink payload immutabile e state proprio, sviluppo sorgente/build; osarch env senza symlink. P01 storico non prescrittivo. Nessuna modifica o test prodotto.
@@ -38,6 +38,9 @@ lntree consegnato, CLI definitiva -h/-r/-a obbligatorie ed esclusive; -s elimina
 
 ## Replicazione pkg/state
 [P07](replicable-pkg-state-p07.md): operatore conferma semantica lntree; symlink relativi da root a var per riutilizzo payload in istanze, var indipendente da predisporre, backup separato. Layout ancora aperto.
+
+## Store e repliche runtime
+[P08](package-store-runtime-replicas-p08.md): direzione pkg/ solo store, repliche eseguibili pkgv/ (nome/path aperti), default/provider e selezione state esterni. Catalogo v2 state-map/, materializzato var/ anche v2. Consolidare prima di fissare baseline/layout.
 
 ## Next
 Definire responsabilità e layout minimali dei tre scenari package normale/cache privata/sviluppo, contratto pkg_integrate, state/context/osarch, mk coerente. Non introdurre nuovi path root o protezioni speculative. Considerare i limiti intrinseci degli hardlink senza sistemi aggiuntivi. Layout state e API non approvati, nessuna implementazione autorizzata.

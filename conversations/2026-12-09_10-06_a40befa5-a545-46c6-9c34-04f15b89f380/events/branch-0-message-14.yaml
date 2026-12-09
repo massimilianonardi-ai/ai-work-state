@@ -1,0 +1,8 @@
+chat_id: 2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380
+branch_id: 0
+message_id: 14
+timestamp: "2026-12-09T13:23:18.665+01:00"
+event: design_note_recorded
+task: "task:m-os-runtime-development"
+phase: specification
+summary: "Proposed pure package store, runtime replicas and independent selection; catalog v2 state-map vs materialized var verified."

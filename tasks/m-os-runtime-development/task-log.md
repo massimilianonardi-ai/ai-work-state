@@ -73,3 +73,6 @@ source:
 ### EV-0012 — 2026-12-09T13:11:47+01:00 — Replicazione pkg e state indipendenti
 - Fonte: checkpoint 13, approvazione semantica attuale lntree e osservazione operatore su symlink relativi verso var e backup state.
 - [P07](replicable-pkg-state-p07.md): registrato uso di lntree -h per istanze, separazione esplicita var/state, nessuna condivisione dati mutabili. Nessun nuovo layout approvato, baseline v007 invariata, nessun codice o nuovo test.
+
+### EV-0013 — 2026-12-09T13:23:18.665+01:00 — Store e repliche runtime
+- Fonte: checkpoint 14, direzione operatore verso store puro e repliche eseguibili, selezione separata. [P08](package-store-runtime-replicas-p08.md): distinzione catalogo state-map/ v2 rispetto a var/ materiale, verificata in catalogo e codice. Nome, path e dettagli aperti; baseline v007 invariata, nessun codice o test.

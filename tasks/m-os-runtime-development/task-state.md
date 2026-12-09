@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 13
-    relation: "replicable package state use case at checkpoint 13"
+    source_checkpoint: 14
+    relation: "package store and runtime replicas at checkpoint 14"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T13:11:47+01:00 / checkpoint 13"
+  revision: "2026-12-09T13:23:18.665+01:00 / checkpoint 14"
 parent: null
 depends_on: []
 active_plan: null
@@ -85,7 +85,7 @@ Fase specification; fotografia statica iniziale completata; vincoli A01–A17 ap
 ## Relazioni
 Root indipendente; nessuna dipendenza formale imposta. Coordinare con [m-os-context-js-libs](../m-os-context-js-libs/task-state.md), [rsudo-deploy](../rsudo-deploy/task-state.md), [m-os-shell-libs](../m-os-shell-libs/task-state.md) e [textedit-app-service](../textedit-app-service/task-state.md). I primi due forniscono rispettivamente evidenze JS e caso shell. Nessuna modifica alle loro decisioni o stato; eventuale dipendenza formale da valutare dopo analisi.
 
-Baseline attiva [v007](baseline-v007.md), [v006](baseline-v006.md) storica, [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0012. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
+Baseline attiva [v007](baseline-v007.md), [v006](baseline-v006.md) storica, [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0013. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
 
 [Proposta P04 — primitive filesystem](filesystem-primitives-p04.md): chiarimento operatore su due primitive generiche low-level, symlink lista e hardlink ricorsivo; nomi e dettagli ancora aperti. 
 
@@ -117,3 +117,5 @@ Checkpoint 11: l'operatore modifica A19 limitatamente alle opzioni CLI. Un solo 
 Revisione utility consegnata su m-os/main 93295d8626a9fd00fcc4776a73442c1a04165a14. [Consegna aggiornata](lntree-delivery.md). Test locali PASS e readback verificato; architettura generale invariata.
 
 [P07 — replicazione pkg e state](replicable-pkg-state-p07.md): symlink relativi root/var e lntree -h per istanze, var indipendenti e backup separato. Layout non deciso, baseline v007 invariata.
+
+[P08 — store e repliche runtime](package-store-runtime-replicas-p08.md): direzione proposta dall'operatore pkg store non eseguibile direttamente, repliche pkgv (nome/path aperti), selezione default/provider/state esterna. Verificato state-map v2 catalogo, var runtime entrambe versioni. Baseline invariata.
