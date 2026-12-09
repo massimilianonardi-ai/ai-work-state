@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 9
-    relation: "filesystem command approval and conditional implementation at checkpoint 9"
+    source_checkpoint: 10
+    relation: "lntree implementation approved and delivered at checkpoint 10"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T12:43:02+01:00 / checkpoint 9"
+  revision: "2026-12-09T12:46:11+01:00 / checkpoint 10"
 ---
 
 # Specifica — m-os — architettura runtime e ambiente di sviluppo
@@ -82,6 +82,10 @@ Richiesta esplicita operatore, checkpoint 8: i comandi low-level di creazione sy
 ## Vincolo A19 — utility unica, interfaccia e destinazione
 
 Checkpoint 9: l'operatore approva P05 salvo il nome. Un solo comando con modalità esclusive `-s [-r]` (symlink assoluti per default, relativi con -r) e `-h` (hardlink ricorsivi), sintassi DEST SOURCE..., solo shell/tool/opzioni POSIX. Riferimento conservativo POSIX.1-2017. Utility generica e senza semantica pkg/context/cache. Nessun aggiornamento o cleanup implicito. Nome proposto dall'operatore: lntree, condizionato all'assenza di conflitti. Implementazione autorizzata direttamente sul branch main di m-os, path comandi di sistema, soltanto se il nome va bene. Il controllo ha trovato prodotti esistenti con nome lntree; pertanto condizione non soddisfatta e nessuna modifica al prodotto. Nome alternativo m-lntree proposto, non approvato. Dettagli tecnici restanti da implementare/verificare secondo P04/P05.
+
+## Decisione A20 — nome lntree e autorizzazione circoscritta
+
+Checkpoint 10: l'operatore sceglie esplicitamente lntree nonostante i prodotti omonimi individuati, superando la condizione sul nome di A19, e autorizza la realizzazione sul branch main di m-os, path sys/bin. L'autorizzazione riguarda solo l'utility filesystem, non l'implementazione della nuova architettura runtime. Interfaccia e POSIX.1-2017 già approvati in A19.
 
 ## Contratto da definire
 - Runtime installato: layout, path di ricerca e relativa precedenza, environment e state, risoluzione/compatibilità delle versioni, ciclo di vita e responsabilità di pkg/context/mk/launcher.

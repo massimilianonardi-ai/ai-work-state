@@ -61,3 +61,7 @@ source:
 ### EV-0009 — 2026-12-09T12:43:02+01:00 — Approvazione utility unica, conflitto nome
 - Fonte: checkpoint 9. Operatore approva P05 salvo nome, propone lntree e autorizza implementazione m-os/main sys/bin condizionatamente all'assenza di conflitti.
 - [Baseline v005](baseline-v005.md) A19; [P06](filesystem-primitives-p06.md): conflitti documentati con prodotti esistenti. Nome alternativo m-lntree proposto, non approvato. Branch main e sys/bin verificati, nessuna modifica a m-os o test; implementazione condizionale sospesa. Phase specification del task principale invariata.
+
+### EV-0010 — 2026-12-09T12:46:11+01:00 — Consegna lntree
+- Fonte: checkpoint 10, nome lntree confermato nonostante omonimie; autorizzazione esplicita limitata alla utility su m-os/main sys/bin. [Baseline v006](baseline-v006.md), A20.
+- [Consegna](lntree-delivery.md): commit d81d7ae281639d233b7bcc1e6253d3d2d1ded686 verificato; comando, manuale e test in repo; blob comando/test uguali ai testati localmente; suite PASS sotto Dash, Bash POSIX e BusyBox sh. Nessuna CI, macOS/Windows, bootstrap m o installazione verificati. Altri componenti e task correlati invariati. Fase specification del task principale invariata.

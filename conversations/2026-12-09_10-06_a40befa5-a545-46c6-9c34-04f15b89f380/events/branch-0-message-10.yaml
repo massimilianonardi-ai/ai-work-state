@@ -1,0 +1,10 @@
+chat_id: 2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380
+branch_id: 0
+message_id: 10
+timestamp: "2026-12-09T12:46:11+01:00"
+event: baseline_revised_and_utility_delivered
+task: "task:m-os-runtime-development"
+phase: specification
+baseline: baseline-v006.md
+product_commit: d81d7ae281639d233b7bcc1e6253d3d2d1ded686
+summary: "Operator approved lntree name; utility, manual and local tests published and verified on m-os/main."
