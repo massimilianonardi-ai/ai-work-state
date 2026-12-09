@@ -49,3 +49,7 @@ source:
 ### EV-0006 — 2026-12-09T12:05:39+01:00 — Caso d'uso cache servizio e ownership
 - Fonte: checkpoint 6, nota esplicita per futura memoria. Prodotto misto: demone con utente dedicato in cache fisica hardlink e utente normale dalla pkg dir; proposta ownership root installata all'utente servizio nel caso standard.
 - [P03](service-cache-use-case-p03.md): registrato caso e valutazione ownership directory/file/state, limiti inode condivisi, ciclo di vita state servizio. Ownership standard ancora aperta; baseline v003 invariata. Nessun prodotto o task correlato modificato, nessun test.
+
+### EV-0007 — 2026-12-09T12:31:55+01:00 — Primitive filesystem
+- Fonte: chiarimento operatore, checkpoint 7. Non nuovi comandi di alto livello context/cache, ma primitive generiche di creazione directory con symlink assoluti/relativi e replica ricorsiva via hardlink.
+- [P04](filesystem-primitives-p04.md): contratto richiesto e dettagli proposti; uso da pkg/context/mk/launcher, indipendenza da dominio, niente registry o lifecycle implicito. Nomi e semantica dettagliata aperti. Baseline v003 invariata, nessun codice o test.
