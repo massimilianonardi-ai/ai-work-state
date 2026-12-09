@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 3
-    relation: "explicit architecture constraints at checkpoint 3"
+    source_checkpoint: 4
+    relation: "context/state design discussion at checkpoint 4"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T10:53:44+01:00 / checkpoint 3"
+  revision: "2026-12-09T11:24:53+01:00 / checkpoint 4"
 parent: null
 depends_on: []
 active_plan: null
@@ -64,4 +64,4 @@ Fase specification; fotografia statica iniziale completata; vincoli A01–A10 ap
 ## Relazioni
 Root indipendente; nessuna dipendenza formale imposta. Coordinare con [m-os-context-js-libs](../m-os-context-js-libs/task-state.md), [rsudo-deploy](../rsudo-deploy/task-state.md), [m-os-shell-libs](../m-os-shell-libs/task-state.md) e [textedit-app-service](../textedit-app-service/task-state.md). I primi due forniscono rispettivamente evidenze JS e caso shell. Nessuna modifica alle loro decisioni o stato; eventuale dipendenza formale da valutare dopo analisi.
 
-Baseline attiva [v002](baseline-v002.md), [v001](baseline-v001.md) storica; [specifica](task-specification.md); ultimo evento EV-0003. [Fotografia runtime as-is](runtime-as-is-2026-12-09.md) resta riferimento storico. Prossimo passo: definire responsabilità e confini dei componenti, incluso mk, poi contratto runtime, integrazione pkg, state/context/osarch senza vincoli legacy impliciti.
+Baseline attiva [v002](baseline-v002.md), [v001](baseline-v001.md) storica; [specifica](task-specification.md); ultimo evento EV-0004. [Fotografia runtime as-is](runtime-as-is-2026-12-09.md) resta riferimento storico. Discussione checkpoint 4: [proposta context/state P01](context-state-proposal-p01.md), stack filesystem+env, state indipendente con default per package e concurrency product-specific; distinzione symlink/hardlink/copy. Proposta non approvata; baseline v002 invariata. Prossimo passo: validare direzione e definire responsabilità, contratti, precedenze e state senza assumere layout legacy.

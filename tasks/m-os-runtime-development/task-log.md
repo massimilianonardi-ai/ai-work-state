@@ -36,3 +36,8 @@ source:
 - Fonte: checkpoint 3, decisioni dell'operatore.
 - Decisioni A01–A10: root minima m/sys/src/pkg, nessuna ulteriore directory o symlink implicita, v2 con js/so, tre sole variabili piattaforma, sette aree state, catalogo e processo install mantenuti, integrazione pkg da definire, context/state/osarch riprogettati da zero, ruolo mk prima e implementazione rivista alla fine.
 - Effetto: nuova baseline v002; v001 e fotografia as-is immutate. R01 precisato. Layout interno, state location, esportazione/risoluzione, launcher, compatibilità/migrazione restano aperti. Nessuna modifica a task correlati o prodotti; nessun test. Fase specification invariata.
+
+### EV-0004 — 2026-12-09T11:24:53+01:00 — Discussione context/state
+- Fonte: checkpoint 4; indicazioni operatore su bin/env stack, state corrente per pkg e istanze native, symlink/hardlink/copy.
+- [Proposta P01](context-state-proposal-p01.md): separare context e state; vista fisica e composizione per package, evitare residui di export; state nativo o link, real tree con hardlink immutabili/copy se necessario; switch globale solo a riposo; mk delega al runtime.
+- Stato: proposta non approvata, baseline v002 invariata; nessun test o modifica ai prodotti o task correlati. Fase specification.
