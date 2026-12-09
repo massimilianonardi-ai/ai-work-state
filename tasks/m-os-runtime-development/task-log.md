@@ -76,3 +76,7 @@ source:
 
 ### EV-0013 — 2026-12-09T13:23:18.665+01:00 — Store e repliche runtime
 - Fonte: checkpoint 14, direzione operatore verso store puro e repliche eseguibili, selezione separata. [P08](package-store-runtime-replicas-p08.md): distinzione catalogo state-map/ v2 rispetto a var/ materiale, verificata in catalogo e codice. Nome, path e dettagli aperti; baseline v007 invariata, nessun codice o test.
+
+### EV-0014 — 2026-12-09T13:44:37.339+01:00 — Livelli package e schema v3
+- Fonte: checkpoint 15. Operatore approva pkg/store, pkgv/instance, pkgc/context (ultimi due nomi provvisori); ogni evoluzione schema in v3, link/lib/js e so, state-map invariato, proiezione state/ invece di var/.
+- [Baseline v008](baseline-v008.md), A22–A24; [P09](package-levels-schema-v3-p09.md). Layout, compatibilità, migrazione e integrazione da definire. Nessun codice prodotto o test; fase specification invariata.

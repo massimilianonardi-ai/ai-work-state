@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 11
-    relation: "lntree CLI simplification approved and delivered at checkpoint 11"
+    source_checkpoint: 15
+    relation: "three package levels and v3 schema decisions at checkpoint 15"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T12:56:06+01:00 / checkpoint 11"
+  revision: "2026-12-09T13:44:37.339+01:00 / checkpoint 15"
 ---
 
 # Specifica — m-os — architettura runtime e ambiente di sviluppo
@@ -90,6 +90,14 @@ Checkpoint 10: l'operatore sceglie esplicitamente lntree nonostante i prodotti o
 ## Decisione A21 — interfaccia definitiva lntree
 
 Checkpoint 11: l'operatore modifica A19 limitatamente alle opzioni CLI. Un solo flag obbligatorio ed esclusivo: -h hardlink ricorsivi, -r symlink relativi, -a symlink assoluti. Sintassi lntree {-h|-r|-a} DEST SOURCE... . Eliminata -s (e -sr); nessuna alias retrocompatibile. Invariati POSIX.1-2017, semantica filesystem e perimetro di implementazione m-os/main. A21 prevale sulle precedenti descrizioni CLI.
+
+## Decisioni A22–A24 — livelli package e schema v3
+
+- A22: approvata la separazione concettuale dei tre livelli emersi in P08: pkg = store del software materializzato, non destinato all'esecuzione diretta; pkgv = istanze eseguibili che associano software e state; pkgc = context, selezione/default/provider ed esportazioni/path/env. pkgv e pkgc sono nomi provvisori; collocazione filesystem, identificatori e lifecycle non decisi. Nessuna nuova directory root approvata come layout definitivo. State selezionabile indipendentemente da versione/provider; preservare possibilità di condividere state tra versioni compatibili.
+- A23: ogni evoluzione del contratto/schema pkg-catalog, anche marginale, va introdotta in v3, non alterando gli schemi v1/v2. A05 è precisato: v2 base di riferimento, v3 nuovo target; estensioni link/lib/js e link/lib/so in v3. Non implica congelamento dei normali aggiornamenti di contenuto del catalogo compatibili con gli schemi storici.
+- A24: v3 mantiene state-map/ come dichiarazione nel catalogo; la proiezione materializzata dello state è denominata state/ anziché var/. I link relativi da root verso state devono essere predisposti coerentemente con la profondità del path. I nomi e le strutture dello state globale e dei riferimenti di default rimangono aperti.
+
+Decisioni esplicite dell'operatore al checkpoint 15, consolidate come vincoli di progetto. Nessuna approvazione di dettagli ulteriori o autorizzazione alla modifica di m-os/pkg-catalog. Compatibilità, migrazione e contratti di integrazione/selezione da progettare.
 
 ## Contratto da definire
 - Runtime installato: layout, path di ricerca e relativa precedenza, environment e state, risoluzione/compatibilità delle versioni, ciclo di vita e responsabilità di pkg/context/mk/launcher.

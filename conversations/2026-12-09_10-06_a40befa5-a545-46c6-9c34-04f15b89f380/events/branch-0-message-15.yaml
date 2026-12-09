@@ -1,0 +1,9 @@
+chat_id: 2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380
+branch_id: 0
+message_id: 15
+timestamp: "2026-12-09T13:44:37.339+01:00"
+event: baseline_revised
+task: "task:m-os-runtime-development"
+phase: specification
+baseline: baseline-v008.md
+summary: "Approved store/instance/context separation and v3 schema, js/so exports, state-map declarations and state materialization."

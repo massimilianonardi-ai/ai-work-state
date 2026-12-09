@@ -10,11 +10,11 @@ workflow_refs:
 state_refs:
   - chat_id: "2026-12-09_10-06_a40befa5-a545-46c6-9c34-04f15b89f380"
     branch_id: 0
-    source_checkpoint: 14
-    relation: "package store and runtime replicas at checkpoint 14"
+    source_checkpoint: 15
+    relation: "three package levels and v3 schema decisions at checkpoint 15"
 source:
   authority: "Operator request, 2026-12-09; candidate details distinguished from accepted constraints"
-  revision: "2026-12-09T13:23:18.665+01:00 / checkpoint 14"
+  revision: "2026-12-09T13:44:37.339+01:00 / checkpoint 15"
 parent: null
 depends_on: []
 active_plan: null
@@ -85,7 +85,7 @@ Fase specification; fotografia statica iniziale completata; vincoli A01–A17 ap
 ## Relazioni
 Root indipendente; nessuna dipendenza formale imposta. Coordinare con [m-os-context-js-libs](../m-os-context-js-libs/task-state.md), [rsudo-deploy](../rsudo-deploy/task-state.md), [m-os-shell-libs](../m-os-shell-libs/task-state.md) e [textedit-app-service](../textedit-app-service/task-state.md). I primi due forniscono rispettivamente evidenze JS e caso shell. Nessuna modifica alle loro decisioni o stato; eventuale dipendenza formale da valutare dopo analisi.
 
-Baseline attiva [v007](baseline-v007.md), [v006](baseline-v006.md) storica, [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0013. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
+Baseline attiva [v008](baseline-v008.md), [v007](baseline-v007.md) storica, [v006](baseline-v006.md) storica, [v005](baseline-v005.md) storica, [v004](baseline-v004.md) storica, [v003](baseline-v003.md) storica, [v002](baseline-v002.md) e [v001](baseline-v001.md) storiche; [specifica](task-specification.md); ultimo evento EV-0014. [P02](context-state-proposal-p02.md) aggiorna [P01](context-state-proposal-p01.md), che resta storico. [Fotografia as-is](runtime-as-is-2026-12-09.md). Prossimo passo: definire contratti e responsabilità minimali per package normale, cache privata e sviluppo; layout state/context ancora aperti. [Caso servizio/cache P03](service-cache-use-case-p03.md): servizio dedicato in cache, normale utente dal pkg; ownership root standard proposta, valutazione aperta. Nessun codice o test.
 
 [Proposta P04 — primitive filesystem](filesystem-primitives-p04.md): chiarimento operatore su due primitive generiche low-level, symlink lista e hardlink ricorsivo; nomi e dettagli ancora aperti. 
 
@@ -119,3 +119,14 @@ Revisione utility consegnata su m-os/main 93295d8626a9fd00fcc4776a73442c1a04165a
 [P07 — replicazione pkg e state](replicable-pkg-state-p07.md): symlink relativi root/var e lntree -h per istanze, var indipendenti e backup separato. Layout non deciso, baseline v007 invariata.
 
 [P08 — store e repliche runtime](package-store-runtime-replicas-p08.md): direzione proposta dall'operatore pkg store non eseguibile direttamente, repliche pkgv (nome/path aperti), selezione default/provider/state esterna. Verificato state-map v2 catalogo, var runtime entrambe versioni. Baseline invariata.
+
+
+## Decisioni A22–A24 — livelli package e schema v3
+
+- A22: approvata la separazione concettuale dei tre livelli emersi in P08: pkg = store del software materializzato, non destinato all'esecuzione diretta; pkgv = istanze eseguibili che associano software e state; pkgc = context, selezione/default/provider ed esportazioni/path/env. pkgv e pkgc sono nomi provvisori; collocazione filesystem, identificatori e lifecycle non decisi. Nessuna nuova directory root approvata come layout definitivo. State selezionabile indipendentemente da versione/provider; preservare possibilità di condividere state tra versioni compatibili.
+- A23: ogni evoluzione del contratto/schema pkg-catalog, anche marginale, va introdotta in v3, non alterando gli schemi v1/v2. A05 è precisato: v2 base di riferimento, v3 nuovo target; estensioni link/lib/js e link/lib/so in v3. Non implica congelamento dei normali aggiornamenti di contenuto del catalogo compatibili con gli schemi storici.
+- A24: v3 mantiene state-map/ come dichiarazione nel catalogo; la proiezione materializzata dello state è denominata state/ anziché var/. I link relativi da root verso state devono essere predisposti coerentemente con la profondità del path. I nomi e le strutture dello state globale e dei riferimenti di default rimangono aperti.
+
+Decisioni esplicite dell'operatore al checkpoint 15, consolidate come vincoli di progetto. Nessuna approvazione di dettagli ulteriori o autorizzazione alla modifica di m-os/pkg-catalog. Compatibilità, migrazione e contratti di integrazione/selezione da progettare.
+
+[P09](package-levels-schema-v3-p09.md): delta schema e livelli approvati; nessuna implementazione.
